@@ -20,8 +20,8 @@ function getStickerById(stickerId, player) {
   // или просто получить данные из локального массива стикеров
   // В данном примере я просто возвращаю заглушку
   if (stickerId === 'diamond') {
-    // Проверяем, есть ли стикер Diamond в списке доступных стикеров для игрока
-    if (player.availableStickers && player.availableStickers.includes('diamond')) {
+    // Проверяем, доступен ли стикер Diamond для игрока
+    if (isStickerAvailable(stickerId, player)) {
       return {
         id: 'diamond',
         name: 'Diamond Sticker',
@@ -32,4 +32,14 @@ function getStickerById(stickerId, player) {
     }
   }
   return null;
+}
+
+function isStickerAvailable(stickerId, player) {
+  // Здесь должен быть код для проверки доступности стикера для игрока
+  // Например, можно проверить, есть ли стикер в списке доступных стикеров
+  // или проверить, выполнил ли игрок определенное условие для получения стикера
+  if (player.availableStickers && player.availableStickers.includes(stickerId)) {
+    return true;
+  }
+  return false;
 }
