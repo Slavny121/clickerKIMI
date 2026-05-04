@@ -1,3 +1,9 @@
+function updateUI(player) {
+  // ... (код для обновления других элементов интерфейса) ...
+
+  displaySticker(player); // Отображаем стикер
+}
+
 function displaySticker(player) {
   const stickerId = player.equippedSticker;
   if (stickerId) {
@@ -9,7 +15,11 @@ function displaySticker(player) {
       stickerImage.src = sticker.imageUrl;
       stickerImage.alt = sticker.name;
       // Добавляем стикер на страницу
-      document.getElementById('sticker-container').appendChild(stickerImage);
+      const stickerContainer = document.getElementById('sticker-container');
+      if (stickerContainer) {
+        stickerContainer.innerHTML = ''; // Очищаем контейнер перед добавлением нового стикера
+        stickerContainer.appendChild(stickerImage);
+      }
     }
   }
 }
