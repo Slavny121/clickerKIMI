@@ -1,10 +1,24 @@
 function updateUI(player) {
-  // ... (код для обновления других элементов интерфейса) ...
+  // ... (код для обновления других элементов интерфейса в меню индекса) ...
 
-  displaySticker(player); // Отображаем стикер
+  displaySticker(player, 'index-sticker-container'); // Отображаем стикер в меню индекса
 }
 
-function displaySticker(player) {
+function updateProfile(player) {
+  // ... (код для обновления других элементов интерфейса в профиле) ...
+
+  displaySticker(player, 'profile-sticker-container'); // Отображаем стикер в профиле
+}
+
+function updateLeaderboard(players) {
+  // ... (код для обновления других элементов интерфейса в лидерборде) ...
+
+  players.forEach(player => {
+    displaySticker(player, `leaderboard-sticker-container-${player.id}`); // Отображаем стикер в лидерборде для каждого игрока
+  });
+}
+
+function displaySticker(player, containerId) {
   const stickerId = player.equippedSticker;
   if (stickerId) {
     // Получаем информацию о стикере из таблицы стикеров
@@ -14,8 +28,10 @@ function displaySticker(player) {
       const stickerImage = document.createElement('img');
       stickerImage.src = sticker.imageUrl;
       stickerImage.alt = sticker.name;
+      stickerImage.classList.add('sticker'); // Добавляем класс для стилизации стикера
+
       // Добавляем стикер на страницу
-      const stickerContainer = document.getElementById('sticker-container');
+      const stickerContainer = document.getElementById(containerId);
       if (stickerContainer) {
         stickerContainer.innerHTML = ''; // Очищаем контейнер перед добавлением нового стикера
         stickerContainer.appendChild(stickerImage);
