@@ -1,0 +1,13 @@
+{
+    "menu_login": "Вход",
+    "menu_register": "Регистрация",
+    "menu_guest": "Играть как гость",
+    "menu_logout": "Выйти",
+    "start_game": "НАЧАТЬ ИГРУ",
+    "settings": "Настройки",
+    "patch_notes": "Обновления",
+    "leaderboard": "Лидерборд",
+    "profile": "Профиль",
+    "about": "О игре",
+    "exit": "Выйти"
+}

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arizona Premium Clicker</title>
+    <script>
+        // Anti-Devtools & Shortcuts
+        (function() {
+            // No owner check needed on menu page as gameState is not available
+            const devtoolsCheck = () => {
+                const start = new Date().getTime();
+                debugger;
+                const end = new Date().getTime();
+                if (end - start > 100) {
+                    document.body.innerHTML = '<div style="color:red; font-size: 2rem; text-align:center; padding-top: 40vh;">Developer tools are not allowed.</div>';
+                    while(true) {}
+                }
+            };
+
+            try {
+                setInterval(devtoolsCheck, 1000);
+            } catch(err) {}
+
+            const blockEvent = (e) => {
+                if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && e.key === 'I') || (e.ctrlKey && e.shiftKey && e.key === 'J') || (e.ctrlKey && e.key === 'U') || (e.ctrlKey && e.key === 'S')) {
+                    e.preventDefault();
+                }
+            };
+
+            window.addEventListener('keydown', blockEvent);
+            window.addEventListener('contextmenu', e => {
+                e.preventDefault();
+            }, false);
+        })();
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="menu.css">
+    <style>
+        * {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 13, 26, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-content {
+            background: var(--panel-bg);
+            padding: 35px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 450px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            animation: modal-appear 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        @keyframes modal-appear {
+            from { transform: scale(0.8) translateY(20px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .modal-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            color: var(--accent-color-1);
+        }
+        .close-modal {
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .close-modal:hover {
+            color: #fff;
+            transform: rotate(90deg);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #aaa;
+            font-size: 14px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: rgba(0,0,0,0.2);
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+    </style>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="menu.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="card" id="card">
+            <!-- Лицевая сторона - главное меню -->
+            <div class="front">
+                <div class="header">
+                    <div class="title-container">
+                        <div class="title" data-i18n="menu_title">ARIZONA</div>
+                        <div class="subtitle" data-i18n="menu_subtitle">PREMIUM CLICKER</div>
+                    </div>
+                    <div class="auth-section-header">
+                        <div id="menuAuthButtons">
+                            <button class="menu-icon-btn" id="menuLoginBtn" title="Вход" data-i18n-title="menu_login"><i class="fas fa-sign-in-alt"></i></button>
+                            <button class="menu-icon-btn" id="menuRegisterBtn" title="Регистрация" data-i18n-title="menu_register"><i class="fas fa-user-plus"></i></button>
+                            <button class="menu-icon-btn" id="menuAnonBtn" title="Играть как гость" data-i18n-title="menu_guest"><i class="fas fa-user-secret"></i></button>
+                        </div>
+                        <div id="menuUserSection" style="display: none;">
+                            <span id="menuUsername"></span>
+                            <button class="menu-icon-btn" id="menuLogoutBtn" title="Выйти" data-i18n="menu_logout"><i class="fas fa-sign-out-alt"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-items">
+                    <div class="menu-item" id="startGameBtn">
+                        <i class="fas fa-play-circle"></i>
+                        <span id="startBtnText" data-i18n="start_game">НАЧАТЬ ИГРУ</span>
+                    </div>
+                    <div class="menu-item" id="leadersBtn">
+                        <i class="fas fa-trophy"></i>
+                        <span data-i18n="menu_leaders">ЛИДЕРЫ</span>
+                    </div>
+                    <div class="menu-item" id="patchNotesBtn">
+                        <i class="fas fa-newspaper"></i>
+                        <span data-i18n="menu_patch_notes">СПИСОК ОБНОВЛЕНИЙ</span>
+                    </div>
+                    <div class="menu-item" id="settingsBtn">
+                        <i class="fas fa-cog"></i>
+                        <span data-i18n="menu_settings">НАСТРОЙКИ</span>
+                    </div>
+                    <div class="menu-item" id="helpBtn">
+                        <i class="fas fa-question-circle"></i>
+                        <span data-i18n="menu_help">ПОМОЩЬ</span>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <div class="creator">Создатель: Amoral.Striv</div>
+                    <div id="gameVersion" style="margin-top: 10px; font-size: 0.8rem; color: #888;">v2.3.1</div>
+                </div>
+            </div>
+
+            <!-- Обратная сторона - дополнительные экраны -->
+            <div class="back">
+                <div class="back-header">
+                    <div class="back-title" id="back-title" data-i18n="menu_help">ПОМОЩЬ</div>
+                </div>
+
+                <div class="back-content" id="back-content">
+                    <!-- Контент будет подставляться динамически -->
+                </div>
+
+                <button class="back-btn" id="backBtn">
+                    <i class="fas fa-arrow-left"></i> <span data-i18n="menu_back">НАЗАД В МЕНЮ</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- New Loading Screen -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="wrapper-grid">
+             <div class="cube"><div class="face face-front">L</div><div class="face face-back"></div><div class="face face-right"></div><div class="face face-left"></div><div class="face face-top"></div><div class="face face-bottom"></div></div>
+             <div class="cube"><div class="face face-front">O</div><div class="face face-back"></div><div class="face face-right"></div><div class="face face-left"></div><div class="face face-top"></div><div class="face face-bottom"></div></div>
+             <div class="cube"><div class="face face-front">A</div><div class="face face-back"></div><div class="face face-right"></div><div class="face face-left"></div><div class="face face-top"></div><div class="face face-bottom"></div></div>
+             <div class="cube"><div class="face face-front">D</div><div class="face face-back"></div><div class="face face-right"></div><div class="face face-left"></div><div class="face face-top"></div><div class="face face-bottom"></div></div>
+             <div class="cube"><div class="face face-front">I</div><div class="face face-back"></div><div class="face face-right"></div><div class="face face-left"></div><div class="face face-top"></div><div class="face face-bottom"></div></div>
+             <div class="cube"><div class="face face-front">N</div><div class="face face-back"></div><div class="face face-right"></div><div class="face face-left"></div><div class="face face-top"></div><div class="face face-bottom"></div></div>
+             <div class="cube"><div class="face face-front">G</div><div class="face face-back"></div><div class="face face-right"></div><div class="face face-left"></div><div class="face face-top"></div><div class="face face-bottom"></div></div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" data-i18n="modal_login_title">Вход</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="form-group">
+                <label data-i18n="form_email">Email</label>
+                <input type="email" id="loginEmail" placeholder="Введите email" data-i18n-placeholder="form_enter_email">
+            </div>
+            <div class="form-group">
+                <label data-i18n="form_password">Пароль</label>
+                <input type="password" id="loginPassword" placeholder="Введите пароль" data-i18n-placeholder="form_enter_password">
+            </div>
+            <button class="menu-item" id="loginSubmitBtn" style="justify-content: center;"><span data-i18n="btn_login">Войти</span></button>
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" data-i18n="modal_register_title">Регистрация</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="form-group">
+                <label data-i18n="form_username">Имя пользователя</label>
+                <input type="text" id="registerUsername" placeholder="Введите имя" data-i18n-placeholder="form_enter_username">
+            </div>
+            <div class="form-group">
+                <label data-i18n="form_email">Email</label>
+                <input type="email" id="registerEmail" placeholder="Введите email" data-i18n-placeholder="form_enter_email">
+            </div>
+            <div class="form-group">
+                <label data-i18n="form_password">Пароль</label>
+                <input type="password" id="registerPassword" placeholder="Введите пароль" data-i18n-placeholder="form_enter_password">
+            </div>
+            <button class="menu-item" id="registerSubmitBtn" style="justify-content: center;"><span data-i18n="btn_register">Зарегистрироваться</span></button>
+        </div>
+    </div>
+
+    <div class="modal" id="accessKeyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" data-i18n="modal_access_key_title">Ключ Доступа</h2>
+            </div>
+            <p style="color: #aaa; margin-bottom: 15px;" data-i18n="modal_access_key_desc">Для входа в игру требуется ключ доступа. Если у вас его нет, вы можете запросить его у администрации.</p>
+            <div class="form-group">
+                <label data-i18n="form_access_key">Ключ</label>
+                <input type="text" id="accessKeyInput" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" data-i18n-placeholder="form_enter_access_key">
+            </div>
+            <p id="accessKeyFeedback" class="feedback-message" style="color: #ff6b6b; text-align: center; margin-bottom: 15px; min-height: 18px;"></p>
+            <button class="menu-item" id="submitAccessKeyBtn" style="justify-content: center;"><span data-i18n="btn_confirm">Подтвердить</span></button>
+        </div>
+    </div>
+
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" data-i18n="modal_settings_title">Настройки</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="settings-container">
+                <div class="setting">
+                    <label for="soundVolume" data-i18n="settings_sound_volume">Громкость звуков</label>
+                    <input type="range" id="soundVolume" min="0" max="100" value="75">
+                    <span id="soundVolumeValue">75%</span>
+                </div>
+                <div class="setting">
+                    <label for="musicVolume" data-i18n="settings_music_volume">Громкость музыки</label>
+                    <input type="range" id="musicVolume" min="0" max="100" value="50">
+                    <span id="musicVolumeValue">50%</span>
+                </div>
+                <div class="setting">
+                    <label for="disableAnimations" data-i18n="settings_disable_animations">Отключить анимации</label>
+                    <label class="switch">
+                        <input type="checkbox" id="disableAnimations">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="setting">
+                    <label for="showParticles" data-i18n="settings_disable_particles">Отключить частицы</label>
+                     <label class="switch">
+                        <input type="checkbox" id="showParticles" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                 <div class="setting">
+                    <label for="showHoverClick" data-i18n="settings_disable_hover">Отключить Hover-эффект</label>
+                     <label class="switch">
+                        <input type="checkbox" id="showHoverClick">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="setting">
+                    <label for="disableGlitchEffect" data-i18n="settings_disable_glitch">Отключить глитч-эффект</label>
+                     <label class="switch">
+                        <input type="checkbox" id="disableGlitchEffect">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="setting">
+                    <label for="disableAnimatedBg" data-i18n="settings_disable_animated_bg">Отключить анимированный фон</label>
+                     <label class="switch">
+                        <input type="checkbox" id="disableAnimatedBg">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="setting">
+                    <label for="hideLeaderboardAvatars" data-i18n="settings_hide_avatars">Скрыть аватары в лидерах</label>
+                     <label class="switch">
+                        <input type="checkbox" id="hideLeaderboardAvatars">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="setting">
+                    <label for="languageSelect" data-i18n="settings_language">Язык</label>
+                    <select id="languageSelect" class="form-input" style="width: 150px;">
+                        <option value="ru">Русский</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+            </div>
+            <button class="menu-item" id="saveSettingsBtn" style="justify-content: center; margin-top: 20px;"><span data-i18n="btn_save">Сохранить</span></button>
+        </div>
+    </div>
+
+    <audio id="menu-audio" src="music/stealth.mp3" loop></audio>
+</body>
+</html>
+ 

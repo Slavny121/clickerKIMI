@@ -1,0 +1,595 @@
+// This file is the single source of truth for all static game data.
+// It will be migrated to Firestore by the migrate.js script.
+
+const itemIconMap = {
+    "Усилитель клика": "fa-hand-pointer", "Автокликер": "fa-robot", "Шанс крит. удара": "fa-percentage",
+    "Сила крит. удара": "fa-fist-raised", "Шанс VIRT": "fa-gem", "Заточка клика": "fa-tools",
+    "Эликсир ярости": "fa-flask", "Магнит для VIRT": "fa-magnet", "Точильный камень": "fa-gavel",
+    "Малый эликсир опыта": "fa-magic", "Карта сокровищ": "fa-map-signs", "Двойной опыт (5 мин)": "fa-angle-double-up",
+    "Капюшон тени": "fa-user-secret", "Амулет удачи": "fa-gem", "Королевский скипетр": "fa-gavel",
+    "Благословение фортуны": "fa-star", "Эликсир 'Двойная награда'": "fa-clone", "Крылья ангела": "fa-dove",
+    "Фон 'Небеса'": "fa-image", "Сфера опыта": "fa-globe", "Пыльные ботинки": "fa-shoe-prints",
+    "Приманка для бонусов": "fa-fish", "Контракт с тенью": "fa-file-signature", "Катализатор бонусов": "fa-flask",
+    "Чертеж автокликера": "fa-drafting-compass", "Философский камень": "fa-mortar-pestle", "Счастливая подкова": "fa-horse-shoe",
+    "Золотой автокликер": "fa-robot", "Платиновый усилитель": "fa-hand-rock", "Душекрад": "fa-ghost",
+    "Множитель VIRT": "fa-sort-amount-up", "Вечный двигатель": "fa-infinity", "Похититель VIRT": "fa-user-secret",
+    "Коллектор душ": "fa-brain", "Банкир": "fa-piggy-bank", "Королевская казна": "fa-gem",
+    "Удвоитель VIRT": "fa-clone", "Королевский указ": "fa-gavel", "Тёмная аура": "fa-magic",
+    "Кровавый курсор": "fa-tint", "Призрачные частицы": "fa-ghost", "Глитч-эффект": "fa-bug",
+    "Радужное имя": "fa-rainbow", "Паутинный фон": "fa-spider", "Золотой ник": "fa-crown",
+    "Парящий череп": "fa-skull-crossbones", "Тронный зал": "fa-chess-king", "Пакет звуков 'Хоррор'": "fa-volume-up",
+    "Платиновое эхо": "fa-gem", "Анимированное имя": "fa-font", "Корона (Platinum)": "fa-crown",
+    "Нимб (Platinum)": "fa-ring", "VIP на 1 день": "fa-star", "VIP на 7 дней": "fa-star-half-alt",
+    "VIP навсегда": "fa-crown", "VIP Platinum": "fa-gem", "Очко навыков": "fa-plus-circle",
+    "Бонусная бомба": "fa-bomb", "VIRT Лихорадка (1 мин)": "fa-fire", "Пропуск уровня": "fa-forward",
+    "Малый эликсир удачи": "fa-magic", "Сломанный компас": "fa-compass", "Великий эликсир удачи": "fa-star-of-life",
+    "VIRT Двойник": "fa-clone", "Пропуск квестов": "fa-angle-double-right", "Сброс древа": "fa-undo",
+    "Зов Бездны": "fa-eye-evil", "Древний фолиант": "fa-book-dead", "Искажение времени": "fa-history",
+    "Корона Лидера": "fa-crown", "Роли Администрации": "fa-shield-alt", "Эссенция опыта": "fa-flask-potion",
+    "Свиток удачи": "fa-scroll", "Амулет защиты": "fa-shield-alt", "Сфера Хаоса": "fa-dice-d20",
+    "Длань Мидаса": "fa-hand-sparkles", "Грубый клинок": "fa-gavel", "Настроенный механизм": "fa-cogs",
+    "Четырехлистник": "fa-clover", "Острый глаз": "fa-eye", "Маячок для VIRT": "fa-broadcast-tower",
+    "Ключ от сокровищницы": "fa-key", "Печать судьбы": "fa-stamp", "Призма душ": "fa-gem",
+    "Мастерство времени": "fa-hourglass-half", "Космическая рамка": "fa-atom", "Титул 'Легенда'": "fa-trophy",
+    "Эффект 'Звездный шлейф'": "fa-star", "Фон 'Затерянный храм'": "fa-archway", "Усиленный магнит": "fa-magnet",
+    "Благословение Богов": "fa-hands-helping",
+    default: "fa-question-circle"
+};
+
+const shopItems = [
+    // Base Upgrades
+    { id: 1, name: "Усилитель клика", description: "Увеличивает силу клика на +1.", type: "upgrade", property: "clickPower", basePrice: 500, priceIncrement: 150, baseValue: 1, currency: 'Бонусы' },
+    { id: 2, name: "Автокликер", description: "Добавляет +1 бонус/сек.", type: "upgrade", property: "autoClicker", basePrice: 600, priceIncrement: 200, baseValue: 1, currency: 'Бонусы' },
+    { id: 3, name: "Шанс крит. удара", description: "Увеличивает шанс крит. удара на 0.1%", type: "upgrade", property: "critChance", basePrice: 250, priceIncrement: 100, baseValue: 0.001, currency: 'VIRT' },
+    { id: 4, name: "Сила крит. удара", description: "Увеличивает множитель крит. удара на +0.5x", type: "upgrade", property: "critMultiplier", basePrice: 400, priceIncrement: 150, baseValue: 0.5, currency: 'VIRT' },
+    { id: 5, name: "Шанс VIRT", description: "Увеличивает шанс выпадения VIRT на 0.05%", type: "upgrade", property: "virtChance", basePrice: 500, priceIncrement: 200, baseValue: 0.0005, currency: 'VIRT' },
+    // Cosmetics
+    { id: 7, name: "Тёмная аура", description: "Косметический эффект: фиолетовая аура вокруг кнопки клика.", type: "cosmetic", cosmeticId: "darkAura", cosmeticType: "effect", price: 7500, currency: 'VIRT' },
+    { id: 8, name: "Кровавый курсор", description: "Косметический эффект: кровавый след за курсором.", type: "cosmetic", cosmeticId: "bloodTrail", cosmeticType: "effect", price: 15000, currency: 'VIRT' },
+    { id: 16, name: "Призрачные частицы", description: "Косметический эффект: анимированные частицы по всему экрану.", type: "cosmetic", cosmeticId: "ghostParticles", cosmeticType: "effect", price: 20000, currency: 'VIRT' },
+    { id: 20, name: "Глитч-эффект", description: "Иногда клик будет вызывать визуальную деформацию кнопки.", type: "cosmetic", cosmeticId: "glitchEffect", cosmeticType: "effect", price: 25000, currency: 'VIRT' },
+    // Consumables
+    { id: 9, name: "VIP на 1 день", description: "VIP статус на 2 дня (1д 24ч). Увеличивает все шансы на 25%. Цена увеличивается с каждой покупкой.", type: "vip", duration: 48 * 60 * 60, price: 100000, currency: 'VIRT' },
+    { id: 10, name: "Очко навыков", description: "Мгновенно дает 1 очко для древа навыков.", type: "consumable", effect: "addSkillPoint", price: 2000, currency: 'VIRT' },
+    { id: 13, name: "Бонусная бомба", description: "Мгновенно дает случайное количество бонусов (1k-10k).", type: "consumable", effect: "bonusBomb", price: 1000, currency: 'Бонусы' },
+    { id: 14, name: "VIRT Лихорадка (1 мин)", description: "Увеличивает шанс VIRT на 1% на 1 минуту.", type: "consumable", effect: "virtFever", duration: 60, price: 500, currency: 'VIRT' },
+    { id: 18, name: "Пропуск уровня", description: "Мгновенно завершает текущий уровень (клики).", type: "consumable", effect: "skipLevel", price: 10000, currency: 'VIRT' },
+    // --- 10 NEW ITEMS ---
+    { id: 43, name: "Эссенция опыта", description: "Мгновенно дает 5,000 опыта (ручных кликов).", type: "consumable", effect: "xpEssence", price: 2500, currency: 'Бонусы' },
+    { id: 44, name: "Свиток удачи", description: "На 30 секунд увеличивает шанс крита и VIRT на 5%.", type: "consumable", effect: "luckScroll", duration: 30, price: 1500, currency: 'VIRT' },
+    { id: 45, name: "Амулет защиты", description: "Блокирует следующий негативный эффект от предмета или навыка.", type: "consumable", effect: "protectionAmulet", price: 5000, currency: 'VIRT' },
+    { id: 46, name: "Сфера Хаоса", description: "Вызывает случайный положительный или отрицательный эффект.", type: "consumable", effect: "chaosSphere", price: 10000, currency: 'Бонусы' },
+    { id: 47, name: "Длань Мидаса", description: "На 1 минуту 5% от бонусов, полученных от кликов, конвертируются в VIRT.", type: "consumable", effect: "midasTouch", duration: 60, price: 7500, currency: 'VIRT' },
+    { id: 48, name: "Грубый клинок", description: "Увеличивает силу клика на +15.", type: "upgrade", property: "clickPower", basePrice: 10000, priceIncrement: 3000, baseValue: 15, currency: 'Бонусы' },
+    { id: 49, name: "Настроенный механизм", description: "Добавляет +15 бонусов/сек.", type: "upgrade", property: "autoClicker", basePrice: 12000, priceIncrement: 3500, baseValue: 15, currency: 'Бонусы' },
+    { id: 50, name: "Четырехлистник", description: "Увеличивает шанс крит. удара на 0.5%.", type: "upgrade", property: "critChance", basePrice: 5000, priceIncrement: 2000, baseValue: 0.005, currency: 'VIRT' },
+    { id: 51, name: "Острый глаз", description: "Увеличивает множитель крит. удара на +1.0x.", type: "upgrade", property: "critMultiplier", basePrice: 7500, priceIncrement: 2500, baseValue: 1.0, currency: 'VIRT' },
+    { id: 52, name: "Маячок для VIRT", description: "Увеличивает шанс выпадения VIRT на 0.1%.", type: "upgrade", property: "virtChance", basePrice: 6000, priceIncrement: 3000, baseValue: 0.001, currency: 'VIRT' }
+];
+
+const vipShopItems = [
+    { id: 101, name: "VIP на 7 дней", description: "VIP статус на 7 дней.", type: "vip", duration: 7, price: 3000, currency: 'VIRT' },
+    { id: 102, name: "VIP навсегда", description: "Постоянный VIP статус.", type: "vip", duration: -1, price: 666666, currency: 'VIRT' },
+    { id: 201, name: "VIP Platinum", description: "Элитный статус: 10% скидка, +5% бонус вывода, уник. аватар и эффекты.", type: "vip_platinum", price: 1999999999, currency: 'VIRT' },
+    { id: 130, name: "Королевский скипетр", description: "Увеличивает силу клика на 5% от текущего бонуса/сек.", type: "upgrade", property: "scepterBonus", basePrice: 100000, priceIncrement: 50000, baseValue: 0.05, currency: 'VIRT' },
+    { id: 134, name: "Крылья ангела", description: "Косметический аксессуар: анимированные крылья по бокам аватара.", type: "cosmetic", cosmeticId: "accessory-angelWings", cosmeticType: 'avatarAccessory', price: 200000, currency: 'VIRT' },
+    { id: 135, name: "Фон 'Небеса'", description: "Косметический фон для игры.", type: "cosmetic", cosmeticId: "heavenBackground", cosmeticType: 'background', price: 120000, currency: 'VIRT' },
+    { id: 136, name: "Сфера опыта", description: "Мгновенно дает 1 уровень.", type: "consumable", effect: "levelSphere", price: 50000, currency: 'VIRT' },
+    { id: 106, name: "Радужное имя", description: "Ваше имя в профиле станет радужным. Можно настроить цвета.", type: "cosmetic", cosmeticId: "rainbowName", cosmeticType: 'nickname', price: 50000, currency: 'VIRT' },
+    { id: 107, name: "Паутинный фон", description: "Эксклюзивный анимированный фон для кликера.", type: "cosmetic", cosmeticId: "webBackground", cosmeticType: 'background', price: 40000, currency: 'VIRT' },
+    { id: 109, name: "Пропуск квестов", description: "Пропустить ежедневный квест и получить награду.", type: "consumable", effect: "skipQuest", price: 1000, currency: 'VIRT' },
+    { id: 110, name: "Сброс древа", description: "Сбросить все очки в древе навыков и вернуть их.", type: "consumable", effect: "resetSkills", price: 5000, currency: 'VIRT' },
+    { id: 111, name: "Вечный двигатель", description: "Автокликер работает даже когда вы оффлайн (до 8 часов).", type: "upgrade", property: "offlineProgress", basePrice: 20000, priceIncrement: 10000, baseValue: 1, currency: 'VIRT' },
+    { id: 113, name: "Золотой ник", description: "Ваш ник навсегда становится золотым.", type: "cosmetic", cosmeticId: "goldenName", price: 150000, currency: 'VIRT' },
+    { id: 114, name: "Зов Бездны", description: "На 30 секунд все клики становятся критическими.", type: "consumable", effect: "abyssCall", duration: 30, price: 5000, currency: 'VIRT' },
+    { id: 116, name: "Парящий череп", description: "Косметический эффект: анимированный череп плавно летает по экрану.", type: "cosmetic", cosmeticId: "floatingSkull", price: 100000, currency: 'VIRT' },
+    { id: 118, name: "Древний фолиант", description: "Мгновенно дает 3 очка навыков.", type: "consumable", effect: "addThreeSkillPoints", price: 5000, currency: 'VIRT' },
+    { id: 120, name: "Тронный зал", description: "Полностью меняет фон страницы на эксклюзивный.", type: "cosmetic", cosmeticId: "throneRoom", cosmeticType: 'background', price: 250000, currency: 'VIRT' },
+    { id: 122, name: "Искажение времени", description: "Мгновенно предоставляет 1 час бонусов от автокликеров.", type: "consumable", effect: "timeWarp", price: 15000, currency: 'VIRT' },
+    { id: 126, name: "3D Анимированное имя", description: "Ваш ник будет делать 3D переворот по волне.", type: "cosmetic", cosmeticId: "3dFlipName", price: 125000, currency: 'VIRT' },
+    { id: 210, name: "Фолиант Забытых Знаний", description: "Навсегда уменьшает время изучения всех навыков на 10%.", type: "permanent", price: 150000, currency: 'VIRT', cosmeticId: 'tomeOfKnowledge' },
+    { id: 211, name: "Рамка 'Космическая Туманность'", description: "Красивая анимированная рамка для аватара.", type: "cosmetic", cosmeticId: "nebulaFrame", cosmeticType: 'frame', price: 100000, currency: 'VIRT' },
+    // --- 10 NEW VIP ITEMS ---
+    { id: 137, name: "Ключ от сокровищницы", description: "Мгновенно дает 1,000,000 бонусов и 10,000 VIRT.", type: "consumable", effect: "vaultKey", price: 100000, currency: 'VIRT' },
+    { id: 138, name: "Печать судьбы", description: "Следующие 10 кликов гарантированно будут критическими.", type: "consumable", effect: "sealOfFate", price: 50000, currency: 'VIRT' },
+    { id: 139, name: "Призма душ", description: "На 5 минут удваивает получение Кристаллов Душ.", type: "consumable", effect: "soulPrism", duration: 300, price: 25000, currency: 'VIRT' },
+    { id: 140, name: "Мастерство времени", description: "Навсегда уменьшает перезарядку активных навыков на 5%.", type: "permanent", effect: "timeMastery", price: 250000, currency: 'VIRT' },
+    { id: 141, name: "Космическая рамка", description: "Новая анимированная рамка для аватара.", type: "cosmetic", cosmeticId: "cosmicFrame", cosmeticType: 'frame', price: 120000, currency: 'VIRT' },
+    { id: 142, name: "Титул 'Легенда'", description: "Легендарный титул для вашего профиля.", type: "cosmetic", cosmeticId: "titleLegend", cosmeticType: 'title', price: 250000, currency: 'VIRT' },
+    { id: 143, name: "Эффект 'Звездный шлейф'", description: "За курсором остается след из звезд.", type: "cosmetic", cosmeticId: "starTrail", price: 75000, currency: 'VIRT' },
+    { id: 144, name: "Фон 'Затерянный храм'", description: "Тематический фон для игры.", type: "cosmetic", cosmeticId: "templeBackground", cosmeticType: 'background', price: 150000, currency: 'VIRT' },
+    { id: 145, name: "Усиленный магнит", description: "Увеличивает шанс выпадения VIRT на 1%.", type: "upgrade", property: "virtChance", basePrice: 20000, priceIncrement: 10000, baseValue: 0.01, currency: 'VIRT' },
+    { id: 146, name: "Благословение Богов", description: "Навсегда увеличивает все получаемые бонусы на 5%.", type: "permanent", property: "globalBonusMultiplier", baseValue: 0.05, price: 500000, currency: 'VIRT' },
+    { id: 147, name: "Звездная пыль", description: "Конвертируйте VIRT в Звезды. 10,000 VIRT = 100 Звезд.", type: "consumable", effect: "buyStars", price: 10000, currency: 'VIRT' },
+    { id: 300, name: "Роли Администрации", description: "Просмотрите доступные роли администрации и их возможности.", type: "admin_role_viewer", price: 0, currency: 'VIRT' }
+];
+
+const eliteTags = [
+    { id: 2001, name: "VIP", class: "vip" }, { id: 2002, name: "Platinum", class: "platinum" },
+    { id: 2003, name: "Nebula", class: "nebula" }, { id: 2004, name: "Inferno", class: "inferno" },
+    { id: 2005, name: "Arctic", class: "arctic" }, { id: 2006, name: "Shadow", class: "shadow" },
+    { id: 2007, name: "Prism", class: "prism" }, { id: 2008, name: "Toxic", class: "toxic" },
+    { id: 2009, name: "Lightning", class: "lightning" }, { id: 2010, name: "Void", class: "void" },
+    { id: 2011, name: "Sakura", class: "sakura" }, { id: 2012, name: "Storm", class: "storm" },
+    { id: 2013, name: "Crystal", class: "crystal" }, { id: 2014, name: "Ember", class: "ember" },
+    { id: 2015, name: "Venom", class: "venom" }, { id: 2016, name: "Solar", class: "solar" },
+    { id: 2017, name: "Bloodmoon", class: "bloodmoon" }, { id: 2018, name: "Aurora", class: "aurora" }
+];
+
+const achievements = [
+    // Normal (25)
+    { id: 1, name: "Первый клик", description: "Сделайте свой первый клик.", target: 1, type: "clicks", rarity: "normal", reward: { bonuses: 10 } },
+    { id: 2, name: "Сотня кликов", description: "Сделайте 100 кликов.", target: 100, type: "clicks", rarity: "normal", reward: { bonuses: 100 } },
+    { id: 3, name: "Тысяча кликов", description: "Сделайте 1,000 кликов.", target: 1000, type: "clicks", rarity: "normal", reward: { bonuses: 500 } },
+    { id: 4, name: "Первый уровень", description: "Достигните 2-го уровня.", target: 2, type: "level", rarity: "normal", reward: { virt: 10 } },
+    { id: 5, name: "Пятый уровень", description: "Достигните 5-го уровня.", target: 5, type: "level", rarity: "normal", reward: { virt: 50 } },
+    { id: 6, name: "Первая покупка", description: "Купите 1 предмет в магазине.", target: 1, type: "items_purchased", rarity: "normal", reward: { bonuses: 1000 } },
+    { id: 7, name: "Шопоголик", description: "Купите 5 предметов в магазине.", target: 5, type: "items_purchased", rarity: "normal", reward: { virt: 100 } },
+    { id: 8, name: "Накопитель", description: "Накопите 100,000 бонусов.", target: 100000, type: "bonuses_owned", rarity: "normal", reward: { virt: 200 } },
+    { id: 9, name: "Инвестор", description: "Накопите 1,000 VIRT.", target: 1000, type: "virt_owned", rarity: "normal", reward: { bonuses: 5000 } },
+    { id: 10, name: "Критикан", description: "Нанесите 10 критических ударов.", target: 10, type: "crits", rarity: "normal", reward: { bonuses: 2000 } },
+    { id: 11, name: "Автопилот", description: "Достигните 10 бонусов/сек.", target: 10, type: "stat_reach", property: "autoClicker", rarity: "normal", reward: { virt: 150 } },
+    { id: 12, name: "Ежедневная рутина", description: "Заберите ежедневный бонус.", target: 1, type: "daily_claimed", rarity: "normal", reward: { bonuses: 500 } },
+    { id: 13, name: "Игрок", description: "Сыграйте в бонусную игру.", target: 1, type: "minigame_played", rarity: "normal", reward: { virt: 10 } },
+    { id: 14, name: "Первый обмен", description: "Обменяйте бонусы на VIRT.", target: 1, type: "exchange", rarity: "normal", reward: { bonuses: 1000 } },
+    { id: 15, name: "Новое лицо", description: "Смените свой аватар.", target: 1, type: "avatar_changed", rarity: "normal", reward: { virt: 25 } },
+    { id: 16, name: "Десятый уровень", description: "Достигните 10-го уровня.", target: 10, type: "level", rarity: "normal", reward: { virt: 100, bonuses: 5000 } },
+    { id: 17, name: "Мастерская", description: "Купите 5 улучшений для клика.", target: 5, type: "item_level", property: "clickPower", rarity: "normal", reward: { bonuses: 10000 } },
+    { id: 18, name: "Конвейер", description: "Купите 5 улучшений для автокликера.", target: 5, type: "item_level", property: "autoClicker", rarity: "normal", reward: { bonuses: 10000 } },
+    { id: 19, name: "Счастливая звезда", description: "Увеличьте шанс крит. удара 5 раз.", target: 5, type: "item_level", property: "critChance", rarity: "normal", reward: { virt: 250 } },
+    { id: 20, name: "Могучий удар", description: "Увеличьте силу крит. удара 5 раз.", target: 5, type: "item_level", property: "critMultiplier", rarity: "normal", reward: { virt: 250 } },
+    { id: 21, name: "Золотоискатель", description: "Увеличьте шанс VIRT 5 раз.", target: 5, type: "item_level", property: "virtChance", rarity: "normal", reward: { virt: 250 } },
+    { id: 22, name: "Первый навык", description: "Изучите первый навык в древе.", target: 1, type: "skills_learned", rarity: "normal", reward: { bonuses: 5000 } },
+    { id: 23, name: "Ветвь Силы", description: "Полностью изучите одну ветвь навыков.", target: 5, type: "skills_in_branch", rarity: "normal", reward: { virt: 500 } },
+    { id: 24, name: "Миллионер", description: "Накопите 1,000,000 бонусов.", target: 1000000, type: "bonuses_owned", rarity: "normal", reward: { virt: 1000 } },
+    { id: 25, name: "Магнат", description: "Накопите 25,000 VIRT.", target: 25000, type: "virt_owned", rarity: "normal", reward: { item: 7008 } }, // Title 'Collector'
+    // Rare (5)
+    { id: 26, name: "Мания кликов", description: "Сделайте 1,000,000 кликов.", target: 1000000, type: "clicks", rarity: "rare", reward: { item: 7009 } }, // Fire-Ice Trail
+    { id: 27, name: "Легенда кликера", description: "Достигните 50-го уровня.", target: 50, type: "level", rarity: "rare", reward: { item: 7010 } }, // Legendary Aura (exclusive)
+    { id: 28, name: "VIP-персона", description: "Приобретите постоянный VIP-статус.", target: 1, type: "permanent_vip", rarity: "rare", reward: { item: 7011 } }, // VIP Glitch Effect (exclusive)
+    { id: 29, name: "Коллекционер душ", description: "Приобретите улучшение 'Коллектор душ'.", target: 1, type: "item_id_owned", itemId: 115, rarity: "rare", reward: { skillPoints: 5 } },
+    { id: 30, name: "Нечестная игра", description: "Украдите 10,000 бонусов с помощью 'Душекрада'.", target: 10000, type: "stolen_bonuses", rarity: "rare", reward: { virt: 10000 } },
+    // Ultra Rare (5)
+    { id: 31, name: "Повелитель Времени", description: "Накопите 24 часа оффлайн-прогресса.", target: 86400, type: "offline_time", rarity: "ultra-rare", reward: { cosmetic: 'timeWarpEffect', name: "Эффект 'Искажение Времени'" } },
+    { id: 32, name: "Бог Удачи", description: "Выиграйте джекпот с VIRT-дропа.", target: 1, type: "jackpot", rarity: "ultra-rare", reward: { permanentBoost: { property: 'virtChance', value: 0.005 }, name: "Постоянный буст +0.5% к шансу VIRT" } },
+    { id: 33, name: "Совершенство", description: "Изучите все навыки в древе.", target: 21, type: "skills_learned", rarity: "ultra-rare", reward: { item: 7012 } }, // Master Frame (exclusive)
+    { id: 34, name: "Неприкасаемый", description: "Достигните 100-го уровня.", target: 100, type: "level", rarity: "ultra-rare", reward: { skillPoints: 15, item: 7007 } }, // Pioneer Frame
+    { id: 35, name: "Истинный богач", description: "Владейте 100,000 VIRT и 100,000,000 бонусов одновременно.", target: 1, type: "wealth", rarity: "ultra-rare", reward: { virt: 50000, skillPoints: 10 } },
+    { id: 36, name: "Платиновый магнат", description: "Приобретите VIP Platinum статус.", target: 1, type: "platinum_vip", rarity: "rare", reward: { virt: 25000, item: 5001 } }, // Platinum Crown
+    { id: 37, name: "Повелитель кликов", description: "Достигните силы клика в 1000.", target: 1000, type: "stat_reach", property: "clickPower", rarity: "rare", reward: { skillPoints: 5 } },
+    { id: 38, name: "Неудержимый", description: "Достигните 1000 бонусов/сек.", target: 1000, type: "stat_reach", property: "autoClicker", rarity: "rare", reward: { skillPoints: 5 } }
+];
+
+const cosmeticItems = [
+    { id: 1001, name: "Рамка 'Ветеран'", description: "Награда за 100-й уровень.", type: "cosmetic", cosmeticId: "frame-veteran", cosmeticType: 'frame' },
+    { id: 1002, name: "Титул 'Эксперт кликера'", description: "Награда за 50-й уровень.", type: "cosmetic", cosmeticId: "titleExpert", cosmeticType: 'title' },
+    { id: 1003, name: "Титул 'Экзо игрок'", description: "Награда за 100-й уровень.", type: "cosmetic", cosmeticId: "titleExo", cosmeticType: 'title' },
+    { id: 1004, name: "Рамка 'Повелитель'", description: "Награда за 125-й уровень.", type: "cosmetic", cosmeticId: "overlordFrame", cosmeticType: 'frame' },
+    { id: 1005, name: "Титул 'Полубог'", description: "Награда за 150-й уровень.", type: "cosmetic", cosmeticId: "titleDemigod", cosmeticType: 'title' },
+    { id: 1006, name: "Аура 'Божество'", description: "Награда за 175-й уровень.", type: "cosmetic", cosmeticId: "godlyAura", cosmeticType: 'effect' },
+    { id: 1007, name: "Титул 'Истинный Бог'", description: "Награда за 200-й уровень.", type: "cosmetic", cosmeticId: "titleTrueGod", cosmeticType: 'title' },
+    // Leaderboard Reward Item
+    { id: 7006, name: "Корона Лидера", description: "Награда за 1-е место в еженедельном лидерборде.", type: "cosmetic", cosmeticId: "leaderCrownAccessory", cosmeticType: 'avatarAccessory' },
+    // New Achievement Reward Items
+    { id: 7007, name: "Рамка 'Первопроходец'", description: "Награда за достижение 25-го уровня.", type: "cosmetic", cosmeticId: "frame-pioneer", cosmeticType: 'frame' },
+    { id: 7008, name: "Титул 'Коллекционер'", description: "Награда за сбор всех обычных предметов.", type: "cosmetic", cosmeticId: "title-collector", cosmeticType: 'title' },
+    { id: 7009, name: "Эффект 'Огненно-ледяной шлейф'", description: "Награда за изучение 20 навыков.", type: "cosmetic", cosmeticId: "trail-fire-ice", cosmeticType: 'effect' },
+    // Platinum VIP items
+    { id: 5001, name: "Корона (Platinum)", description: "Эксклюзивная корона для Platinum VIP.", type: "cosmetic", cosmeticId: "vipCrownAccessory", cosmeticType: 'avatarAccessory' },
+    { id: 5002, name: "Нимб (Platinum)", description: "Эксклюзивный нимб для Platinum VIP.", type: "cosmetic", cosmeticId: "haloAccessory", cosmeticType: 'avatarAccessory' },
+    { id: 6001, name: "Ник 'Небула'", description: "Космический переливающийся ник.", type: "cosmetic", cosmeticId: "nebulaNickname", cosmeticType: 'nickname' },
+    { id: 6002, name: "Ник 'Инферно'", description: "Огненный пульсирующий ник.", type: "cosmetic", cosmeticId: "infernoNickname", cosmeticType: 'nickname' },
+    { id: 6003, name: "Фон 'Космос'", description: "Анимированный фон открытого космоса.", type: "cosmetic", cosmeticId: "spaceBackground", cosmeticType: 'background' },
+    { id: 6004, name: "Фон 'Матрица'", description: "Анимированный фон с эффектом матрицы.", type: "cosmetic", cosmeticId: "matrixBackground", cosmeticType: 'background' },
+    { id: 6005, name: "Ник 'Туманность'", description: "Еще один анимированный ник.", type: "cosmetic", cosmeticId: "nebulaNickname", cosmeticType: 'nickname' },
+    { id: 6006, name: "Рамка 'Кристалл'", description: "Пульсирующая кристальная рамка.", type: "cosmetic", cosmeticId: "frame-crystal", cosmeticType: 'frame'},
+    // Weekly Leaderboard Exclusive Rewards
+    { id: 7001, name: "Аватарка 'Чемпион недели'", description: "Эксклюзивная рамка для аватара, доказывающая ваше превосходство.", type: "cosmetic", cosmeticId: "weeklyChampionFrame", cosmeticType: 'frame' },
+    { id: 7002, name: "Аксессуар 'Лавровый венок'", description: "Носимый аксессуар, показывающий вашу победу.", type: "cosmetic", cosmeticId: "laurelWreathAccessory", cosmeticType: 'avatarAccessory' },
+    { id: 7003, name: "Титул 'Триумфатор'", description: "Эксклюзивный титул для победителей еженедельного лидерборда.", type: "cosmetic", cosmeticId: "titleTriumph", cosmeticType: 'title' },
+    { id: 7004, name: "Фон 'Зал славы'", description: "Величественный фон для настоящих чемпионов.", type: "cosmetic", cosmeticId: "hallOfFameBackground", cosmeticType: 'background' },
+    { id: 7005, name: "Эффект 'Золотое сияние'", description: "Ваш курсор будет оставлять за собой золотой шлейф.", type: "cosmetic", cosmeticId: "goldenTrailEffect", cosmeticType: 'effect' },
+    // New exclusive achievement reward items (not sold in shops)
+    { id: 7010, name: "Аура 'Легендарная'", description: "Эксклюзивная награда за достижение 50 уровня. Меняет цвет в зависимости от времени суток.", type: "cosmetic", cosmeticId: "legendaryAura", cosmeticType: 'effect' },
+    { id: 7011, name: "Эффект 'VIP Глитч'", description: "Эксклюзивный эффект для постоянных VIP. Создает цифровые помехи вокруг аватара.", type: "cosmetic", cosmeticId: "vipGlitchEffect", cosmeticType: 'effect' },
+    { id: 7012, name: "Рамка 'Мастер'", description: "Эксклюзивная рамка за изучение всех навыков. Сияет золотым светом.", type: "cosmetic", cosmeticId: "masterFrame", cosmeticType: 'frame' }
+];
+
+const skillTree = [
+    // --- CENTER & CORE ---
+    { id: 1, name: "Центр Силы", description: "Начало вашего пути.", cost: 1, studyTime: 5, position: { x: 450, y: 400 }, connections: [2, 5, 8, 11, 30, 34], requirements: [], icon: "fa-crosshairs" },
+    { id: 34, name: "Быстрое обучение", description: "Уменьшает время изучения всех навыков на 10%.", cost: 15, studyTime: 300, position: { x: 450, y: 500 }, connections: [48], requirements: [1], icon: "fa-brain" },
+    // --- TOP BRANCH (Click Power) ---
+    { id: 2, name: "Сила клика I", description: "Увеличивает силу клика на 2.", cost: 1, studyTime: 10, position: { x: 450, y: 300 }, connections: [3], requirements: [1], icon: "fa-mouse-pointer" },
+    { id: 3, name: "Сила клика II", description: "Увеличивает силу клика на 5.", cost: 3, studyTime: 60, position: { x: 450, y: 200 }, connections: [4], requirements: [2], icon: "fa-mouse-pointer" },
+    { id: 4, name: "Сила клика III", description: "Увеличивает силу клика на 10. Требует 10 уровень.", cost: 5, studyTime: 120, position: { x: 450, y: 100 }, connections: [14, 50, 62], requirements: [3, { level: 10 }], icon: "fa-hand-rock" },
+    // --- TOP-LEFT FORK (Crit Madness) ---
+    { id: 14, name: "Крит. перегрузка", description: "Увеличивает множитель крит. удара на +1.0x.", cost: 8, studyTime: 300, position: { x: 300, y: 100 }, connections: [15, 33], requirements: [4], icon: "fa-bomb" },
+    { id: 15, name: "Клик-безумие", description: "Каждый 100-й клик становится критическим.", cost: 10, studyTime: 600, position: { x: 200, y: 100 }, connections: [22], requirements: [14], icon: "fa-bolt" },
+    { id: 22, name: "Цепная реакция", description: "Критические удары имеют 10% шанс вызвать второй, более слабый крит (50% мощности).", cost: 12, studyTime: 900, position: { x: 100, y: 100 }, connections: [23, 65], requirements: [15], icon: "fa-link" },
+    { id: 23, name: "Точка кипения", description: "Каждый не-критический клик увеличивает шанс крита на 0.01%. Сбрасывается после крита.", cost: 15, studyTime: 1200, position: { x: 100, y: 200 }, connections: [], requirements: [22], icon: "fa-temperature-high" },
+    { id: 33, name: "Совершенный крит", description: "Добавляет еще +10% к множителю крит. удара.", cost: 12, studyTime: 900, position: { x: 300, y: 0 }, connections: [45, 57], requirements: [14], icon: "fa-bullseye" },
+    { id: 45, name: "Казнь", description: "Критические удары мгновенно дают 1% от недостающих кликов до следующего уровня.", cost: 20, studyTime: 4000, position: { x: 200, y: 0 }, connections: [92], requirements: [33], icon: "fa-gavel" },
+    // --- RIGHT BRANCH (Auto Clicker) ---
+    { id: 5, name: "Автокликер I", description: "Добавляет 1 бонус/сек.", cost: 2, studyTime: 20, position: { x: 550, y: 400 }, connections: [6], requirements: [1], icon: "fa-robot" },
+    { id: 6, name: "Автокликер II", description: "Добавляет 5 бонусов/сек.", cost: 4, studyTime: 90, position: { x: 650, y: 400 }, connections: [7], requirements: [5], icon: "fa-robot" },
+    { id: 7, name: "Автокликер III", description: "Добавляет 10 бонусов/сек. Требует предмет 'Усилитель клика'.", cost: 6, studyTime: 180, position: { x: 750, y: 400 }, connections: [16], requirements: [6, { item_id: 1 }], icon: "fa-cogs" },
+    { id: 16, name: "Оффлайн-ферма", description: "Автокликеры работают на 25% эффективности оффлайн (до 8 часов).", cost: 10, studyTime: 400, position: { x: 750, y: 300 }, connections: [17], requirements: [7], icon: "fa-bed" },
+    { id: 17, name: "Эффективность", description: "Увеличивает производство всех автокликеров на 25%.", cost: 12, studyTime: 800, position: { x: 750, y: 200 }, connections: [24, 55, 60], requirements: [16], icon: "fa-chart-line" },
+    { id: 24, name: "Синергия", description: "Автокликеры получают +1% эффективности за каждый уровень игрока.", cost: 15, studyTime: 1200, position: { x: 850, y: 200 }, connections: [25], requirements: [17], icon: "fa-users-cog" },
+    { id: 25, name: "Квантовый процессор", description: "Автокликеры имеют шанс (равный шансу крита) произвести двойное количество бонусов.", cost: 20, studyTime: 1800, position: { x: 850, y: 300 }, connections: [35, 43], requirements: [24], icon: "fa-microchip" },
+    { id: 35, name: "Призрачное касание", description: "Авто-клики имеют 0.1% шанс засчитаться как ручные для прогресса уровня.", cost: 25, studyTime: 3600, position: { x: 850, y: 400 }, connections: [51, 56, 67], requirements: [25], icon: "fa-fingerprint" },
+    // --- BOTTOM BRANCH (Luck) ---
+    { id: 8, name: "Удача I", description: "Увеличивает шанс крита на 0.5%.", cost: 2, studyTime: 30, position: { x: 450, y: 600 }, connections: [9], requirements: [1], icon: "fa-dice" },
+    { id: 9, name: "Удача II", description: "Увеличивает шанс крита еще на 1%.", cost: 4, studyTime: 100, position: { x: 450, y: 700 }, connections: [10], requirements: [8], icon: "fa-dice-d20" },
+    { id: 10, name: "Удача III", description: "Увеличивает шанс крита еще на 2%. Требует 20 уровень.", cost: 6, studyTime: 200, position: { x: 450, y: 800 }, connections: [18, 52], requirements: [9, { level: 20 }], icon: "fa-clover" },
+    { id: 18, name: "VIRT-магнит", description: "Увеличивает шанс выпадения VIRT на 0.5%.", cost: 9, studyTime: 450, position: { x: 550, y: 800 }, connections: [19], requirements: [10], icon: "fa-magnet" },
+    { id: 19, name: "Джекпот", description: "Все VIRT-дропы имеют 5% шанс быть в 10 раз больше.", cost: 11, studyTime: 900, position: { x: 650, y: 800 }, connections: [26], requirements: [18], icon: "fa-gem" },
+    { id: 26, name: "Кровавые деньги", description: "Критические удары имеют 25% шанс также дать 1-5 VIRT.", cost: 14, studyTime: 1300, position: { x: 750, y: 800 }, connections: [27, 54], requirements: [19], icon: "fa-tint" },
+    { id: 27, name: "Фортуна любит смелых", description: "Увеличивает награды в мини-играх на 15%.", cost: 16, studyTime: 1500, position: { x: 750, y: 700 }, connections: [36, 47], requirements: [26], icon: "fa-star" },
+    { id: 36, name: "Азартный игрок", description: "Удваивает награды и стоимость мини-игр.", cost: 20, studyTime: 2500, position: { x: 750, y: 600 }, connections: [69, 80, 88], requirements: [27], icon: "fa-dice-five" },
+    // --- LEFT BRANCH (Economy) ---
+    { id: 11, name: "Инвестор I", description: "Увеличивает шанс выпадения VIRT на 0.1%.", cost: 3, studyTime: 45, position: { x: 350, y: 400 }, connections: [12], requirements: [1], icon: "fa-coins" },
+    { id: 12, name: "Инвестор II", description: "Увеличивает шанс выпадения VIRT еще на 0.2%.", cost: 5, studyTime: 150, position: { x: 250, y: 400 }, connections: [13], requirements: [11], icon: "fa-coins" },
+    { id: 13, name: "Инвестор III", description: "Увеличивает шанс VIRT на 0.3%. Требует предмет 'Шанс VIRT'.", cost: 7, studyTime: 250, position: { x: 150, y: 400 }, connections: [20, 44], requirements: [12, { item_id: 5 }], icon: "fa-money-bill-wave" },
+    { id: 20, name: "Торговец", description: "Снижает стоимость всех предметов в магазине на 5%.", cost: 8, studyTime: 500, position: { x: 150, y: 500 }, connections: [21], requirements: [13], icon: "fa-tags" },
+    { id: 21, name: "Эффективный обмен", description: "Улучшает курс обмена Бонусы -> VIRT на 10%.", cost: 10, studyTime: 1000, position: { x: 150, y: 600 }, connections: [28, 63], requirements: [20], icon: "fa-exchange-alt" },
+    { id: 28, name: "Контрабандист", description: "Снижает стоимость предметов в VIP магазине на 10%.", cost: 12, studyTime: 1200, position: { x: 50, y: 600 }, connections: [29, 49], requirements: [21, { vip: true }], icon: "fa-user-secret" },
+    { id: 29, name: "Инсайдерская торговля", description: "При обмене бонусов на VIRT есть 5% шанс не потратить бонусы.", cost: 15, studyTime: 2000, position: { x: 50, y: 500 }, connections: [37, 78, 79], requirements: [28], icon: "fa-chart-pie" },
+    { id: 37, name: "Платиновое покрытие", description: "Все VIRT-дропы увеличены на 5.", cost: 30, studyTime: 7200, position: { x: -50, y: 500 }, connections: [71], requirements: [29, {level: 50}], icon: "fa-gem" },
+    // --- NEW BOTTOM-LEFT BRANCH (Dark Arts) ---
+    { id: 30, name: "Жатва душ", description: "Каждый клик имеет 0.1% шанс мгновенно дать бонусы в размере вашего бонуса/сек.", cost: 5, studyTime: 180, position: { x: 350, y: 500 }, connections: [31, 46], requirements: [1], icon: "fa-ghost" },
+    { id: 31, name: "Темный пакт", description: "+20% к силе клика, но -10% от пассивного дохода.", cost: 7, studyTime: 300, position: { x: 350, y: 600 }, connections: [32], requirements: [30], icon: "fa-handshake" },
+    { id: 32, name: "Нестабильная материя", description: "Все бонусы от кликов имеют 5% шанс быть увеличенными или уменьшенными на 50%.", cost: 10, studyTime: 600, position: { x: 350, y: 700 }, connections: [38, 41, 58], requirements: [31], icon: "fa-atom" },
+    { id: 38, name: "Перегрузка крита", description: "Криты наносят на 25% меньше урона, но имеют 50% шанс не сбросить 'Точку кипения'.", cost: 25, studyTime: 5000, position: { x: 250, y: 700 }, connections: [73], requirements: [32, {skill: 23}], icon: "fa-recycle" },
+    // --- VERY DIFFICULT SKILLS (ULTIMATES) ---
+    { id: 39, name: "Повелитель бонусов", description: "Увеличивает ВСЕ получаемые бонусы на 10%.", cost: 50, studyTime: 86400, position: { x: 450, y: 0 }, connections: [61], requirements: [4, {level: 75}], icon: "fa-crown" },
+    { id: 40, name: "Вечная жатва", description: "Пассивный доход теперь генерирует 0.001% от своего значения в виде VIRT.", cost: 40, studyTime: 43200, position: { x: 600, y: 0 }, connections: [42], requirements: [17, {item_id: 111}], icon: "fa-seedling" },
+    { id: 41, name: "Временная петля", description: "Каждые 1000 кликов есть 1% шанс мгновенно получить 1 минуту бонусов.", cost: 35, studyTime: 21600, position: { x: 350, y: 800 }, connections: [54], requirements: [32], icon: "fa-history" },
+    // --- MORE NEW SKILLS (POST-LAUNCH) ---
+    { id: 42, name: "Алхимик", description: "Каждая покупка в магазине имеет 5% шанс быть бесплатной.", cost: 50, studyTime: 86400, position: { x: 600, y: -100 }, connections: [], requirements: [40], icon: "fa-flask" },
+    { id: 43, name: "Властелин Времени", description: "Увеличивает максимальное время оффлайн-прогресса до 24 часов.", cost: 45, studyTime: 64800, position: { x: 850, y: 100 }, connections: [76], requirements: [25], icon: "fa-hourglass-half" },
+    { id: 44, name: "Пассивный доход", description: "Вы получаете 0.01% от своего баланса бонусов каждую секунду.", cost: 15, studyTime: 3000, position: { x: 50, y: 400 }, connections: [], requirements: [13], icon: "fa-piggy-bank" },
+    { id: 46, name: "Темная жатва", description: "Увеличивает эффективность 'Жатвы душ' на 100%.", cost: 10, studyTime: 900, position: { x: 250, y: 500 }, connections: [], requirements: [30], icon: "fa-skull" },
+    { id: 47, name: "Колесо фортуны II", description: "Улучшает призы в Колесе фортуны.", cost: 18, studyTime: 2000, position: { x: 750, y: 700 }, connections: [], requirements: [27], icon: "fa-dice-d6" },
+    { id: 48, name: "Очки за уровень", description: "Вы получаете 2 очка навыков за каждый уровень после 50-го.", cost: 25, studyTime: 10000, position: { x: 550, y: 500 }, connections: [], requirements: [34, {level: 50}], icon: "fa-graduation-cap" },
+    { id: 49, name: "Скидка оптовика", description: "Снижает множитель цены для всех улучшений на 0.01.", cost: 20, studyTime: 5000, position: { x: 50, y: 700 }, connections: [], requirements: [28], icon: "fa-percent" },
+    { id: 50, name: "Эхо-клик", description: "Каждый клик имеет 10% шанс повториться с 25% силой.", cost: 18, studyTime: 3600, position: { x: 550, y: 100 }, connections: [53], requirements: [4], icon: "fa-satellite-dish" },
+    { id: 51, name: "Самосовершенствование", description: "Автокликеры пассивно увеличивают свой бонус/сек на 0.1% каждую минуту.", cost: 30, studyTime: 14400, position: { x: 950, y: 400 }, connections: [], requirements: [35], icon: "fa-infinity" },
+    { id: 52, name: "Кристаллизация душ", description: "Открывает Магазин Душ и возможность создавать Кристаллы Душ.", cost: 50, studyTime: 86400, position: { x: 450, y: 900 }, connections: [59], requirements: [10, {level: 60}], icon: "fa-gem" },
+    // --- 9 New Complex Skills ---
+    { id: 53, name: "Зеркальный клик", description: "Активный навык: на 10 секунд каждый клик дополнительно дает бонус, равный вашему бонусу/сек. КД: 5 минут.", cost: 25, studyTime: 18000, position: { x: 550, y: 200 }, connections: [], requirements: [50, 17], icon: "fa-clone" },
+    { id: 54, name: "Жадность гоблина", description: "Пассивно: каждый раз, когда вы получаете VIRT, есть 10% шанс получить 5% от этого количества в виде бонусов.", cost: 20, studyTime: 15000, position: { x: 250, y: 800 }, connections: [], requirements: [41], icon: "fa-coins" },
+    { id: 55, name: "Перегрузка", description: "Пассивно: за каждую 1000 бонусов/сек от автокликеров, ваша сила клика уменьшается на 1%.", cost: 15, studyTime: 10000, position: { x: 650, y: 200 }, connections: [], requirements: [17], icon: "fa-exclamation-triangle" },
+    { id: 56, name: "Временной парадокс", description: "Активный навык: мгновенно дает 10 минут бонусов от автокликеров, но отключает их на 1 минуту. КД: 10 минут.", cost: 30, studyTime: 25000, position: { x: 850, y: 500 }, connections: [], requirements: [35], icon: "fa-hourglass-end" },
+    { id: 57, name: "Астральная проекция", description: "Пассивно: пока открыто древо навыков, вы получаете 1 очко навыков каждые 10 минут.", cost: 40, studyTime: 43200, position: { x: 200, y: -100 }, connections: [], requirements: [33], icon: "fa-eye" },
+    { id: 58, name: "Сделка с дьяволом", description: "Переключаемый пассивный навык: удваивает все получаемые VIRT, но каждый клик имеет 0.1% шанс стоить вам 1% от ваших бонусов.", cost: 35, studyTime: 36000, position: { x: 250, y: 600 }, connections: [82], requirements: [32, 26], icon: "fa-file-signature" },
+    { id: 59, name: "Кузница душ", description: "Пассивно: каждые 10 уровней после 60-го, стоимость создания Кристаллов Душ снижается на 1%.", cost: 45, studyTime: 64800, position: { x: 550, y: 900 }, connections: [], requirements: [52], icon: "fa-hammer" },
+    { id: 60, name: "Цепная молния", description: "Пассивно: каждый клик имеет 5% шанс мгновенно дать 5 секунд бонусов от автокликеров.", cost: 28, studyTime: 20000, position: { x: 750, y: 100 }, connections: [], requirements: [17], icon: "fa-bolt" },
+    { id: 61, name: "Сингулярность", description: "Престиж: поглощает все очки навыков и дает +1% ко всем доходам за каждое очко. Требует 50 изученных навыков.", cost: 100, studyTime: 86400, position: { x: 450, y: -100 }, connections: [64], requirements: [{skills_learned: 50}], icon: "fa-compress-arrows-alt" },
+    { id: 62, name: "Сомнамбула", description: "Увеличивает эффективность оффлайн-прогресса на 15%.", cost: 25, studyTime: 10000, position: { x: 600, y: 100 }, connections: [], requirements: [4], icon: "fa-moon" },
+    { id: 63, name: "Празднование уровня", description: "Получайте 10 VIRT за каждый новый уровень.", cost: 15, studyTime: 5000, position: { x: 50, y: 700 }, connections: [], requirements: [21], icon: "fa-birthday-cake" },
+    { id: 64, name: "Последний рубеж", description: "Требует 100-й уровень. Открывает путь к перерождению.", cost: 50, studyTime: 86400, position: { x: 450, y: -200 }, connections: [104], requirements: [{level: 100}, 61], icon: "fa-door-open" },
+    // --- 40 NEW SKILLS ---
+    // Branching off Crit
+    { id: 65, name: "Рикошет", description: "Критические удары имеют 15% шанс отскочить в другого врага, нанося 30% урона.", cost: 22, studyTime: 5000, position: { x: 0, y: 100 }, connections: [66], requirements: [22], icon: "fa-bullseye" },
+    { id: 66, name: "Снайпер", description: "Увеличивает шанс рикошета до 30% и урон до 50%.", cost: 28, studyTime: 8000, position: { x: 0, y: 200 }, connections: [], requirements: [65], icon: "fa-crosshairs" },
+    // Branching off Auto-clicker
+    { id: 67, name: "Нано-улучшения", description: "Автокликеры получают +0.1% к эффективности за каждое улучшение 'Силы клика'.", cost: 25, studyTime: 7000, position: { x: 950, y: 500 }, connections: [68], requirements: [35], icon: "fa-cogs" },
+    { id: 68, name: "Саморепликация", description: "Каждые 10,000 бонусов/сек от автокликеров, вы получаете +1% к шансу крита.", cost: 30, studyTime: 10000, position: { x: 950, y: 600 }, connections: [], requirements: [67], icon: "fa-clone" },
+    // Branching off Luck
+    { id: 69, name: "Четырехлистник", description: "Удваивает эффект от 'Счастливой подковы'.", cost: 20, studyTime: 6000, position: { x: 850, y: 600 }, connections: [70], requirements: [36, {item_id: 32}], icon: "fa-clover" },
+    { id: 70, name: "Благословение", description: "Все положительные случайные события (джекпот, бомба и т.д.) имеют на 5% больший шанс.", cost: 25, studyTime: 9000, position: { x: 850, y: 700 }, connections: [], requirements: [69], icon: "fa-hands-helping" },
+    // Branching off Economy
+    { id: 71, name: "Черный рынок", description: "Открывает доступ к редким предметам, которые появляются в магазине раз в час.", cost: 20, studyTime: 7500, position: { x: -150, y: 500 }, connections: [72], requirements: [37], icon: "fa-shopping-cart" },
+    { id: 72, name: "Отмывание денег", description: "Каждая покупка за VIRT имеет 1% шанс вернуть 50% стоимости в виде бонусов.", cost: 25, studyTime: 10000, position: { x: -150, y: 600 }, connections: [90, 91], requirements: [71], icon: "fa-money-bill-wave" },
+    // New "Quest" Branch
+    { id: 73, name: "Искатель приключений", description: "Увеличивает количество ежедневных квестов до 7.", cost: 15, studyTime: 4000, position: { x: 150, y: 700 }, connections: [74], requirements: [38], icon: "fa-map-signs" },
+    { id: 74, name: "Мародер", description: "Квесты имеют 10% шанс дать двойную награду.", cost: 20, studyTime: 6000, position: { x: 50, y: 700 }, connections: [75], requirements: [73], icon: "fa-gem" },
+    { id: 75, name: "Легендарный герой", description: "Открывает еженедельные квесты с уникальными наградами.", cost: 25, studyTime: 12000, position: { x: 50, y: 800 }, connections: [84, 98], requirements: [74], icon: "fa-trophy" },
+    // New "Time" Branch
+    { id: 76, name: "Ускорение времени", description: "Все таймеры (изучение, кристаллизация) идут на 5% быстрее.", cost: 30, studyTime: 15000, position: { x: 950, y: 100 }, connections: [77], requirements: [43], icon: "fa-clock" },
+    { id: 77, name: "Заморозка времени", description: "Активный навык: на 15 секунд останавливает все таймеры, но удваивает силу клика. КД: 15 минут.", cost: 35, studyTime: 20000, position: { x: 1050, y: 100 }, connections: [100], requirements: [76], icon: "fa-snowflake" },
+    // More skills to reach 40
+    { id: 78, name: "Гений-изобретатель", description: "Снижает стоимость всех улучшений в магазине на 3%.", cost: 18, studyTime: 4500, position: { x: -50, y: 400 }, connections: [], requirements: [29], icon: "fa-lightbulb" },
+    { id: 79, name: "Мастер-торговец", description: "Улучшает курс обмена VIRT на внешнюю валюту на 5%.", cost: 22, studyTime: 6500, position: { x: -50, y: 600 }, connections: [], requirements: [29], icon: "fa-balance-scale" },
+    { id: 80, name: "Коллекционер редкостей", description: "Увеличивает шанс найти редкий предмет в бонусной игре.", cost: 15, studyTime: 3500, position: { x: 750, y: 500 }, connections: [81], requirements: [36], icon: "fa-search" },
+    { id: 81, name: "Фарт", description: "Увеличивает минимальный выигрыш в бонусной игре.", cost: 12, studyTime: 3000, position: { x: 850, y: 500 }, connections: [], requirements: [80], icon: "fa-dice-six" },
+    { id: 82, name: "Темное прозрение", description: "Каждый 1000-й клик дает 1 VIRT.", cost: 28, studyTime: 9000, position: { x: 150, y: 600 }, connections: [], requirements: [58], icon: "fa-eye" },
+    { id: 83, name: "Пожиратель душ", description: "Увеличивает бонус от 'Жатвы душ' на 0.1% от вашего баланса VIRT.", cost: 33, studyTime: 12000, position: { x: 350, y: 900 }, connections: [94], requirements: [58], icon: "fa-ghost" },
+    { id: 84, name: "Адреналин", description: "При уровне здоровья ниже 10%, сила клика удваивается (если будет механика здоровья).", cost: 20, studyTime: 5500, position: { x: 50, y: 900 }, connections: [85], requirements: [75], icon: "fa-heartbeat" },
+    { id: 85, name: "Второе дыхание", description: "Раз в час, если ваш баланс бонусов падает до нуля, вы мгновенно получаете 10% от вашего рекорда.", cost: 30, studyTime: 11000, position: { x: -50, y: 900 }, connections: [102], requirements: [84], icon: "fa-medkit" },
+    { id: 86, name: "Переработка", description: "Позволяет 'разбирать' предметы на 25% их стоимости.", cost: 25, studyTime: 8500, position: { x: 950, y: 300 }, connections: [87], requirements: [67], icon: "fa-recycle" },
+    { id: 87, name: "Синтез", description: "Позволяет объединять 3 одинаковых предмета в один, но более высокого уровня.", cost: 35, studyTime: 14000, position: { x: 1050, y: 300 }, connections: [96, 97], requirements: [86], icon: "fa-atom" },
+    { id: 88, name: "Предвидение", description: "Показывает следующий приз в Колесе Фортуны.", cost: 18, studyTime: 4000, position: { x: 850, y: 700 }, connections: [89], requirements: [36], icon: "fa-eye" },
+    { id: 89, name: "Манипуляция", description: "Позволяет один раз в день сменить один ежедневный квест.", cost: 22, studyTime: 6000, position: { x: 850, y: 800 }, connections: [], requirements: [88], icon: "fa-random" },
+    { id: 90, name: "Экономический бум", description: "На 1 минуту удваивает весь пассивный доход. КД: 30 минут.", cost: 28, studyTime: 9500, position: { x: -250, y: 600 }, connections: [], requirements: [72], icon: "fa-chart-line" },
+    { id: 91, name: "Инфляция", description: "Снижает стоимость всех предметов в магазине на 1% за каждый миллион бонусов на балансе (макс 10%).", cost: 32, studyTime: 13000, position: { x: -250, y: 700 }, connections: [99], requirements: [72], icon: "fa-arrow-down" },
+    { id: 92, name: "Оружейник", description: "Увеличивает урон от критов на 10% за каждый уровень 'Силы клика'.", cost: 26, studyTime: 8000, position: { x: 200, y: -100 }, connections: [93], requirements: [45], icon: "fa-tools" },
+    { id: 93, name: "Берсерк", description: "Активный навык: на 10 секунд сила клика увеличивается в 5 раз, но шанс крита падает до 0. КД: 10 минут.", cost: 30, studyTime: 11000, position: { x: 100, y: -100 }, connections: [], requirements: [92], icon: "fa-fist-raised" },
+    { id: 94, name: "Защитное поле", description: "Игнорирует первый негативный эффект от 'Сделки с дьяволом' раз в час.", cost: 24, studyTime: 7000, position: { x: 250, y: 900 }, connections: [95], requirements: [83], icon: "fa-shield-alt" },
+    { id: 95, name: "Поглощение", description: "Каждый раз, когда вы получаете урон (если будет), вы получаете 1% от него в виде бонусов.", cost: 28, studyTime: 9000, position: { x: 150, y: 900 }, connections: [], requirements: [94], icon: "fa-circle-notch" },
+    { id: 96, name: "Авто-сбор", description: "Автоматически забирает награду за выполненные достижения.", cost: 20, studyTime: 5000, position: { x: 1050, y: 200 }, connections: [], requirements: [87], icon: "fa-hand-lizard" },
+    { id: 97, name: "Двойная игра", description: "Позволяет одновременно изучать два навыка, но время изучения обоих удваивается.", cost: 40, studyTime: 25000, position: { x: 1050, y: 400 }, connections: [], requirements: [87], icon: "fa-clone" },
+    { id: 98, name: "Счастливый случай", description: "Каждый клик имеет 0.001% шанс мгновенно завершить текущий квест.", cost: 35, studyTime: 18000, position: { x: -50, y: 800 }, connections: [], requirements: [75], icon: "fa-dice" },
+    { id: 99, name: "Коллекционер", description: "Увеличивает награду за сбор полной коллекции предметов (если будет).", cost: 25, studyTime: 7500, position: { x: -250, y: 800 }, connections: [], requirements: [91], icon: "fa-box-open" },
+    { id: 100, name: "Повелитель времени II", description: "Удваивает эффект от 'Ускорения времени'.", cost: 38, studyTime: 22000, position: { x: 1050, y: 0 }, connections: [101], requirements: [77], icon: "fa-history" },
+    { id: 101, name: "Искажение реальности", description: "Активный навык: на 30 секунд все шансы (крит, VIRT) удваиваются. КД: 20 минут.", cost: 45, studyTime: 30000, position: { x: 1050, y: -100 }, connections: [], requirements: [100], icon: "fa-magic" },
+    { id: 102, name: "Герой народа", description: "Получаете +1% к бонусам за каждого активного игрока онлайн (макс 10%).", cost: 50, studyTime: 50000, position: { x: -150, y: 900 }, connections: [103], requirements: [85], icon: "fa-users" },
+    { id: 103, name: "Король-лич", description: "Ваш пассивный доход продолжает накапливаться оффлайн без ограничений по времени.", cost: 60, studyTime: 100000, position: { x: -150, y: 800 }, connections: [], requirements: [102], icon: "fa-crown" },
+    { id: 104, name: "Последняя воля", description: "После перерождения вы сохраняете 10% ваших очков навыков.", cost: 75, studyTime: 150000, position: { x: 450, y: -300 }, connections: [105], requirements: [64], icon: "fa-file-alt" },
+    // --- PRESTIGE BRANCH ---
+    { id: 105, name: "Ветеранское знание", description: "Начните с 5 очками навыков после перерождения.", cost: 80, studyTime: 160000, position: { x: 350, y: -300 }, connections: [106], requirements: [104], icon: "fa-book-reader" },
+    { id: 106, name: "Наследство", description: "Начните с 100,000 бонусов после перерождения.", cost: 85, studyTime: 170000, position: { x: 250, y: -300 }, connections: [107], requirements: [105], icon: "fa-money-bill-alt" },
+    { id: 107, name: "Быстрый старт", description: "Начните с 5-го уровня после перерождения.", cost: 90, studyTime: 180000, position: { x: 150, y: -300 }, connections: [108], requirements: [106], icon: "fa-running" },
+    { id: 108, name: "Память о богатстве", description: "Сохраняйте 1% VIRT после перерождения.", cost: 100, studyTime: 200000, position: { x: 50, y: -300 }, connections: [], requirements: [107], icon: "fa-gem" },
+    // --- SOUL BRANCH ---
+    { id: 109, name: "Жнец душ", description: "Увеличьте добычу Кристаллов Душ на 5%.", cost: 55, studyTime: 90000, position: { x: 450, y: 1000 }, connections: [110], requirements: [59], icon: "fa-sickle" },
+    { id: 110, name: "Хранилище душ", description: "Увеличьте максимальное количество Кристаллов Душ на 10.", cost: 60, studyTime: 100000, position: { x: 550, y: 1000 }, connections: [111], requirements: [109], icon: "fa-box" },
+    { id: 111, name: "Проводник душ", description: "Каждая душа на счету увеличивает силу клика на 0.01%.", cost: 65, studyTime: 110000, position: { x: 650, y: 1000 }, connections: [112], requirements: [110], icon: "fa-wave-square" },
+    { id: 112, name: "Жертва душ", description: "Пожертвуйте Кристалл Души, чтобы получить 10 очков навыков.", cost: 70, studyTime: 120000, position: { x: 750, y: 1000 }, connections: [149], requirements: [111], icon: "fa-burn" },
+    // --- COMBAT BRANCH ---
+    { id: 113, name: "Кровотечение", description: "Критические удары вызывают кровотечение, наносящее 10% урона в течение 5 секунд.", cost: 30, studyTime: 10000, position: { x: -100, y: 200 }, connections: [114], requirements: [66], icon: "fa-tint" },
+    { id: 114, name: "Пробивание брони", description: "Критические удары игнорируют 25% защиты врага.", cost: 35, studyTime: 12000, position: { x: -100, y: 300 }, connections: [115], requirements: [113], icon: "fa-shield-alt" },
+    { id: 115, name: "Оглушение", description: "Критические удары имеют 10% шанс оглушить врага на 1 секунду.", cost: 40, studyTime: 15000, position: { x: -100, y: 400 }, connections: [136], requirements: [114], icon: "fa-star" },
+    // --- MAGIC BRANCH ---
+    { id: 116, name: "Мана-щит", description: "Поглощает урон в обмен на VIRT.", cost: 50, studyTime: 40000, position: { x: 1150, y: -100 }, connections: [117], requirements: [101], icon: "fa-shield-virus" },
+    { id: 117, name: "Чародейство", description: "Увеличивает длительность всех положительных эффектов на 15%.", cost: 55, studyTime: 45000, position: { x: 1150, y: 0 }, connections: [118], requirements: [116], icon: "fa-magic" },
+    { id: 118, name: "Призыв элементаля", description: "Призывает элементаля, который пассивно атакует.", cost: 60, studyTime: 50000, position: { x: 1150, y: 100 }, connections: [137, 147], requirements: [117], icon: "fa-ghost" },
+    // --- QUESTS BRANCH 2 ---
+    { id: 119, name: "Перевыполнение", description: "Если вы перевыполняете квест вдвое, награда удваивается.", cost: 30, studyTime: 14000, position: { x: -150, y: 800 }, connections: [120], requirements: [98], icon: "fa-plus-square" },
+    { id: 120, name: "Гильдия героев", description: "Каждый выполненный еженедельный квест дает +1% к силе клика навсегда (макс 10%).", cost: 35, studyTime: 16000, position: { x: -250, y: 900 }, connections: [135], requirements: [119], icon: "fa-users" },
+    // --- TIME BRANCH 2 ---
+    { id: 121, name: "Искажение времени II", description: "Увеличивает бонус от 'Искажения времени' на 50%.", cost: 40, studyTime: 25000, position: { x: 1150, y: 200 }, connections: [122], requirements: [100], icon: "fa-history" },
+    { id: 122, name: "Параллельные миры", description: "Шанс получить двойную награду с оффлайн-прогресса.", cost: 45, studyTime: 30000, position: { x: 1150, y: 300 }, connections: [138], requirements: [121], icon: "fa-clone" },
+    // --- NEW SKILLS (151-175) ---
+    { id: 151, name: "Электрический разряд", description: "Критические удары имеют 5% шанс парализовать врага, удваивая урон от следующего клика.", cost: 50, studyTime: 60000, position: { x: -250, y: 400 }, connections: [152], requirements: [115], icon: "fa-bolt" },
+    { id: 152, name: "Цепная молния II", description: "Увеличивает количество целей для 'Цепной молнии' до 3.", cost: 55, studyTime: 70000, position: { x: -250, y: 500 }, connections: [], requirements: [151], icon: "fa-project-diagram" },
+    { id: 153, name: "Огненный шторм", description: "Активный навык: на 10 секунд все клики поджигают врага, нанося урон со временем. КД: 10 минут.", cost: 60, studyTime: 80000, position: { x: 1250, y: -50 }, connections: [154], requirements: [118], icon: "fa-fire" },
+    { id: 154, name: "Метеоритный дождь", description: "Активный навык: вызывает метеоритный дождь, наносящий урон всем врагам. КД: 15 минут.", cost: 65, studyTime: 90000, position: { x: 1250, y: -100 }, connections: [], requirements: [153], icon: "fa-meteor" },
+    { id: 155, name: "Ледяная тюрьма", description: "Критические удары имеют 5% шанс заморозить врага, делая его уязвимым.", cost: 50, studyTime: 65000, position: { x: -300, y: 300 }, connections: [156], requirements: [115], icon: "fa-icicles" },
+    { id: 156, name: "Снежная буря", description: "Активный навык: создает снежную бурю, замедляющую всех врагов. КД: 12 минут.", cost: 55, studyTime: 75000, position: { x: -300, y: 400 }, connections: [], requirements: [155], icon: "fa-snowflake" },
+    { id: 157, name: "Землетрясение", description: "Активный навык: наносит урон всем врагам на земле. КД: 20 минут.", cost: 70, studyTime: 100000, position: { x: 1350, y: 100 }, connections: [158], requirements: [147], icon: "fa-mountain" },
+    { id: 158, name: "Каменный голем", description: "Улучшает 'Призыв голема', давая ему способность оглушать врагов.", cost: 75, studyTime: 110000, position: { x: 1350, y: 200 }, connections: [], requirements: [157], icon: "fa-hand-rock" },
+    { id: 159, name: "Некромантия", description: "Каждый побежденный враг имеет шанс стать вашим миньоном.", cost: 80, studyTime: 120000, position: { x: 250, y: 1100 }, connections: [160], requirements: [150], icon: "fa-skull-crossbones" },
+    { id: 160, name: "Армия нежити", description: "Увеличивает максимальное количество миньонов до 10.", cost: 85, studyTime: 130000, position: { x: 150, y: 1100 }, connections: [], requirements: [159], icon: "fa-users" },
+    { id: 161, name: "Святая аура", description: "Пассивно наносит урон нежити и демонам.", cost: 60, studyTime: 85000, position: { x: 0, y: 500 }, connections: [162], requirements: [129], icon: "fa-cross" },
+    { id: 162, name: "Божественное вмешательство", description: "Активный навык: на 10 секунд делает вас неуязвимым. КД: 30 минут.", cost: 65, studyTime: 95000, position: { x: 0, y: 600 }, connections: [], requirements: [161], icon: "fa-shield-alt" },
+    { id: 163, name: "Благословение богов", description: "Увеличивает все получаемые бонусы на 5%.", cost: 100, studyTime: 200000, position: { x: 0, y: -400 }, connections: [164], requirements: [145], icon: "fa-hands-helping" },
+    { id: 164, name: "Гнев богов", description: "Активный навык: наносит огромный урон случайному врагу. КД: 1 час.", cost: 110, studyTime: 220000, position: { x: 100, y: -400 }, connections: [], requirements: [163], icon: "fa-bolt" },
+    { id: 165, name: "Иллюзионист", description: "Враги имеют 10% шанс атаковать свою копию.", cost: 70, studyTime: 100000, position: { x: 1050, y: 500 }, connections: [166], requirements: [97], icon: "fa-magic" },
+    { id: 166, name: "Массовая галлюцинация", description: "Активный навык: все враги начинают атаковать друг друга. КД: 25 минут.", cost: 75, studyTime: 115000, position: { x: 1050, y: 600 }, connections: [], requirements: [165], icon: "fa-eye" },
+    { id: 167, name: "Мастер ядов", description: "Увеличивает урон от яда на 50%.", cost: 60, studyTime: 80000, position: { x: -200, y: 100 }, connections: [168], requirements: [146], icon: "fa-flask" },
+    { id: 168, name: "Токсичное облако", description: "Активный навык: создает облако яда, наносящее урон всем врагам в нем. КД: 15 минут.", cost: 65, studyTime: 90000, position: { x: -300, y: 100 }, connections: [], requirements: [167], icon: "fa-cloud" },
+    { id: 169, name: "Алхимик II", description: "Увеличивает шанс бесплатной покупки до 10%.", cost: 120, studyTime: 250000, position: { x: 700, y: -100 }, connections: [170], requirements: [42], icon: "fa-flask" },
+    { id: 170, name: "Трансмутация", description: "Позволяет превращать бонусы в VIRT с 50% потерей.", cost: 130, studyTime: 280000, position: { x: 800, y: -100 }, connections: [], requirements: [169], icon: "fa-exchange-alt" },
+    { id: 171, name: "Астральный путешественник", description: "Увеличивает скорость получения очков навыков в древе на 25%.", cost: 80, studyTime: 150000, position: { x: 100, y: -200 }, connections: [172], requirements: [57], icon: "fa-rocket" },
+    { id: 172, name: "Космическая мудрость", description: "Каждый 10-й уровень дает +1 очко навыков.", cost: 85, studyTime: 160000, position: { x: 200, y: -200 }, connections: [], requirements: [171], icon: "fa-brain" },
+    { id: 173, name: "Мастер рун", description: "Позволяет вставлять руны в предметы для их усиления.", cost: 90, studyTime: 180000, position: { x: 1150, y: 500 }, connections: [174], requirements: [138], icon: "fa-gopuram" },
+    { id: 174, name: "Руническая магия", description: "Увеличивает эффективность рун на 25%.", cost: 95, studyTime: 190000, position: { x: 1150, y: 600 }, connections: [], requirements: [173], icon: "fa-magic" },
+    { id: 175, name: "Повелитель зверей", description: "Призывает питомца, который помогает в бою.", cost: 100, studyTime: 200000, position: { x: -350, y: 800 }, connections: [], requirements: [139], icon: "fa-paw" },
+    // --- MORE SKILLS ---
+    { id: 176, name: "Длань Мидаса", description: "Каждый клик имеет 0.01% шанс превратить 1% ваших бонусов в VIRT.", cost: 150, studyTime: 300000, position: { x: -450, y: 400 }, connections: [177], requirements: [143], icon: "fa-hand-sparkles" },
+    { id: 177, name: "Золотое прикосновение", description: "Увеличивает шанс 'Длани Мидаса' до 0.02%.", cost: 160, studyTime: 320000, position: { x: -450, y: 500 }, connections: [], requirements: [176], icon: "fa-hand-holding-usd" },
+    { id: 178, name: "Темный ритуал", description: "Жертвует 10% текущих бонусов, чтобы получить 1 очко навыков. КД: 1 час.", cost: 1, studyTime: 0, position: { x: 450, y: 1200 }, connections: [179], requirements: [150], icon: "fa-book-dead" },
+    { id: 179, name: "Кровавая магия", description: "Увеличивает эффективность 'Темного ритуала' на 50%.", cost: 1, studyTime: 0, position: { x: 550, y: 1200 }, connections: [], requirements: [178], icon: "fa-tint" },
+    { id: 180, name: "Рыночная интуиция", description: "Пассивно: раз в день есть шанс увидеть один из завтрашних предметов Черного рынка.", cost: 200, studyTime: 500000, position: { x: 1450, y: 0 }, connections: [181], requirements: [154], icon: "fa-eye" },
+    { id: 181, name: "Купеческая хватка", description: "При использовании расходуемых предметов есть 5% шанс не потратить их.", cost: 210, studyTime: 550000, position: { x: 1450, y: -100 }, connections: [], requirements: [180], icon: "fa-hand-holding" },
+    { id: 182, name: "Абсолютная защита", description: "Пассивно блокирует 10% входящего урона.", cost: 150, studyTime: 300000, position: { x: -100, y: 700 }, connections: [183], requirements: [162], icon: "fa-shield-alt" },
+    { id: 183, name: "Неуязвимость", description: "Увеличивает длительность 'Божественного вмешательства' до 15 секунд.", cost: 160, studyTime: 320000, position: { x: 0, y: 700 }, connections: [], requirements: [182], icon: "fa-user-shield" },
+    { id: 184, name: "Мастерство иллюзий", description: "Увеличивает шанс 'Иллюзиониста' до 20%.", cost: 80, studyTime: 120000, position: { x: 1050, y: 700 }, connections: [185], requirements: [166], icon: "fa-theater-masks" },
+    { id: 185, name: "Двойник", description: "Создает вашу копию, которая наносит 50% вашего урона.", cost: 85, studyTime: 130000, position: { x: 950, y: 700 }, connections: [], requirements: [184], icon: "fa-clone" },
+    { id: 186, name: "Смертельный яд", description: "Увеличивает урон от яда на 100%.", cost: 70, studyTime: 100000, position: { x: -400, y: 100 }, connections: [187], requirements: [168], icon: "fa-skull-crossbones" },
+    { id: 187, name: "Пандемия", description: "Активный навык: заражает всех врагов смертельной болезнью. КД: 30 минут.", cost: 75, studyTime: 110000, position: { x: -500, y: 100 }, connections: [], requirements: [186], icon: "fa-biohazard" },
+    { id: 188, name: "Философский камень II", description: "Увеличивает пассивную генерацию VIRT до 5 в минуту.", cost: 150, studyTime: 300000, position: { x: 900, y: -100 }, connections: [189], requirements: [170], icon: "fa-gem" },
+    { id: 189, name: "Эликсир жизни", description: "Позволяет создавать эликсиры, временно увеличивающие характеристики.", cost: 160, studyTime: 320000, position: { x: 1000, y: -100 }, connections: [], requirements: [188], icon: "fa-flask" },
+    { id: 190, name: "Межзвездный полет", description: "Увеличивает скорость изучения навыков на 50%.", cost: 100, studyTime: 200000, position: { x: 300, y: -200 }, connections: [191], requirements: [172], icon: "fa-space-shuttle" },
+    { id: 191, name: "Космическая библиотека", description: "Открывает доступ к древним знаниям, давая +1 очко навыков каждый час.", cost: 110, studyTime: 220000, position: { x: 400, y: -200 }, connections: [], requirements: [190], icon: "fa-book-reader" },
+    { id: 192, name: "Мастер-кузнец", description: "Позволяет улучшать предметы, увеличивая их характеристики.", cost: 120, studyTime: 250000, position: { x: 1250, y: 600 }, connections: [193], requirements: [174], icon: "fa-hammer" },
+    { id: 193, name: "Зачарование", description: "Позволяет накладывать на предметы чары, дающие уникальные бонусы.", cost: 130, studyTime: 280000, position: { x: 1250, y: 700 }, connections: [], requirements: [192], icon: "fa-magic" },
+    { id: 194, name: "Рыночная интуиция", description: "Пассивно: раз в день есть шанс увидеть один из завтрашних предметов Черного рынка.", cost: 150, studyTime: 300000, position: { x: -450, y: 800 }, connections: [195], requirements: [175], icon: "fa-eye" },
+    { id: 195, name: "Купеческая хватка", description: "При использовании расходуемых предметов есть 5% шанс не потратить их.", cost: 160, studyTime: 320000, position: { x: -450, y: 900 }, connections: [], requirements: [194], icon: "fa-hand-holding" },
+    { id: 196, name: "Повелитель времени III", description: "Уменьшает все перезарядки на 20%.", cost: 140, studyTime: 280000, position: { x: 1250, y: 400 }, connections: [197], requirements: [138], icon: "fa-hourglass-half" },
+    { id: 197, name: "Искажение реальности II", description: "Увеличивает длительность 'Искажения реальности' до 1 минуты.", cost: 150, studyTime: 300000, position: { x: 1350, y: 400 }, connections: [], requirements: [196], icon: "fa-magic" },
+    { id: 198, name: "Легендарный кузнец", description: "Позволяет создавать легендарные предметы.", cost: 180, studyTime: 400000, position: { x: 1350, y: 700 }, connections: [199], requirements: [193], icon: "fa-hammer" },
+    { id: 199, name: "Создатель артефактов", description: "Позволяет создавать артефакты с уникальными свойствами.", cost: 200, studyTime: 500000, position: { x: 1450, y: 700 }, connections: [200], requirements: [198], icon: "fa-gem" },
+    { id: 200, name: "Бог-Император", description: "Объединяет все ваши силы, делая вас практически непобедимым.", cost: 500, studyTime: 1000000, position: { x: 450, y: -500 }, connections: [], requirements: [164, 181, 199], icon: "fa-crown" },
+    { id: 123, name: "Кликовая сингулярность", description: "Каждый клик имеет 0.0001% шанс дать 1% от вашего текущего баланса бонусов.", cost: 100, studyTime: 250000, position: { x: 0, y: 0 }, connections: [], requirements: [{level: 150}], icon: "fa-compress" },
+    { id: 124, name: "Экономический коллапс", description: "Активный навык: на 1 минуту все цены в магазине падают на 50%, но вы не получаете бонусы. КД: 1 час.", cost: 70, studyTime: 100000, position: { x: -350, y: 700 }, connections: [], requirements: [91], icon: "fa-store-slash" },
+    { id: 125, name: "Бонус за лояльность", description: "Каждый день в игре подряд увеличивает все доходы на 1% (макс 10%).", cost: 50, studyTime: 60000, position: { x: 0, y: 400 }, connections: [], requirements: [1], icon: "fa-calendar-check" },
+    { id: 126, name: "Мега-крит", description: "Каждый 1000-й крит наносит в 10 раз больше урона.", cost: 80, studyTime: 150000, position: { x: 0, y: -100 }, connections: [127], requirements: [93], icon: "fa-bomb" },
+    { id: 127, name: "Критическая масса", description: "Увеличивает шанс мега-крита до каждого 500-го крита.", cost: 90, studyTime: 180000, position: { x: 0, y: -200 }, connections: [], requirements: [126], icon: "fa-atom" },
+    { id: 128, name: "Авто-инвестиции", description: "Автоматически обменивает 10% ваших бонусов на VIRT раз в час по улучшенному курсу.", cost: 60, studyTime: 80000, position: { x: -350, y: 600 }, connections: [143], requirements: [79], icon: "fa-robot" },
+    { id: 129, name: "Божественная защита", description: "Игнорирует любой негативный эффект раз в час.", cost: 75, studyTime: 120000, position: { x: 150, y: 1000 }, connections: [], requirements: [95], icon: "fa-shield-alt" },
+    { id: 130, name: "VIRT-дождь", description: "Активный навык: на 10 секунд шанс выпадения VIRT увеличен в 10 раз. КД: 30 минут.", cost: 65, studyTime: 90000, position: { x: 950, y: 800 }, connections: [144], requirements: [89], icon: "fa-cloud-showers-heavy" },
+    { id: 131, name: "Аура силы", description: "Увеличивает силу клика на 1% за каждый изученный навык в ветке 'Сила клика'.", cost: 40, studyTime: 30000, position: { x: 450, y: -100 }, connections: [], requirements: [39], icon: "fa-fist-raised" },
+    { id: 132, name: "Аура скорости", description: "Увеличивает бонус/сек на 1% за каждый изученный навык в ветке 'Автокликер'.", cost: 40, studyTime: 30000, position: { x: 950, y: 200 }, connections: [], requirements: [68], icon: "fa-tachometer-alt" },
+    { id: 133, name: "Аура удачи", description: "Увеличивает шанс крита на 0.1% за каждый изученный навык в ветке 'Удача'.", cost: 40, studyTime: 30000, position: { x: 950, y: 900 }, connections: [], requirements: [70], icon: "fa-dice" },
+    { id: 134, name: "Аура богатства", description: "Увеличивает шанс VIRT на 0.1% за каждый изученный навык в ветке 'Экономика'.", cost: 40, studyTime: 30000, position: { x: -350, y: 500 }, connections: [], requirements: [72], icon: "fa-coins" },
+    { id: 135, name: "Коллекционер трофеев", description: "Увеличивает награду за достижения на 10%.", cost: 50, studyTime: 70000, position: { x: -150, y: 1000 }, connections: [139], requirements: [120], icon: "fa-trophy" },
+    { id: 136, name: "Закаленный боец", description: "Каждый 10-й уровень увеличивает силу крита на 0.1x.", cost: 45, studyTime: 50000, position: { x: -100, y: 100 }, connections: [], requirements: [115], icon: "fa-user-shield" },
+    { id: 137, name: "Магистр магии", description: "Уменьшает стоимость всех магических активных навыков на 20%.", cost: 65, studyTime: 95000, position: { x: 1250, y: 200 }, connections: [], requirements: [118], icon: "fa-hat-wizard" },
+    { id: 138, name: "Хрономант", description: "Уменьшает все перезарядки на 10%.", cost: 70, studyTime: 110000, position: { x: 1150, y: 400 }, connections: [], requirements: [122], icon: "fa-hourglass" },
+    { id: 139, name: "Архивариус", description: "Вы получаете +1 очко навыков за каждые 10 выполненных квестов.", cost: 55, studyTime: 75000, position: { x: -250, y: 1000 }, connections: [], requirements: [135], icon: "fa-archive" },
+    { id: 140, name: "Темный жнец", description: "Увеличивает эффективность 'Жатвы душ' еще на 100%.", cost: 60, studyTime: 85000, position: { x: 350, y: 1000 }, connections: [150], requirements: [83], icon: "fa-skull-crossbones" },
+    { id: 141, name: "Квантовая запутанность", description: "Каждый клик имеет шанс (равный шансу крита) засчитаться дважды.", cost: 80, studyTime: 160000, position: { x: 100, y: 0 }, connections: [], requirements: [45], icon: "fa-atom" },
+    { id: 142, name: "Золотая лихорадка", description: "Активный навык: на 15 секунд все бонусы от кликов удваиваются. КД: 5 минут.", cost: 50, studyTime: 65000, position: { x: 650, y: 100 }, connections: [], requirements: [62], icon: "fa-fire" },
+    { id: 143, name: "Банковский процент", description: "Каждый час вы получаете 0.1% от вашего баланса VIRT в виде бонусов.", cost: 70, studyTime: 100000, position: { x: -350, y: 400 }, connections: [], requirements: [128], icon: "fa-piggy-bank" },
+    { id: 144, name: "Космическая удача", description: "Увеличивает шанс на все случайные события на 1%.", cost: 90, studyTime: 180000, position: { x: 950, y: 1000 }, connections: [], requirements: [130], icon: "fa-meteor" },
+    { id: 145, name: "Вечная молодость", description: "Сбрасывает ваш уровень до 1, но удваивает силу клика навсегда.", cost: 150, studyTime: 300000, position: { x: 0, y: -300 }, connections: [], requirements: [{level: 200}], icon: "fa-fountain" },
+    { id: 146, name: "Мастер клинка", description: "Увеличивает урон от 'Кровотечения' на 50%.", cost: 45, studyTime: 55000, position: { x: -200, y: 200 }, connections: [], requirements: [113], icon: "fa-gopuram" },
+    { id: 147, name: "Призыв голема", description: "Призывает голема, который дает +10% к пассивному доходу.", cost: 70, studyTime: 110000, position: { x: 1250, y: 100 }, connections: [], requirements: [118], icon: "fa-chess-rook" },
+    { id: 148, name: "Искатель сокровищ", description: "Увеличивает шанс найти редкие предметы в 2 раза.", cost: 60, studyTime: 80000, position: { x: -250, y: 500 }, connections: [], requirements: [71], icon: "fa-map" },
+    { id: 149, name: "Звездный атлас", description: "Открывает доступ к секретной ветке навыков.", cost: 100, studyTime: 200000, position: { x: 450, y: 1100 }, connections: [], requirements: [112], icon: "fa-star-of-david" },
+    { id: 150, name: "Око Хаоса", description: "Все случайные эффекты (положительные и отрицательные) удваиваются.", cost: 120, studyTime: 250000, position: { x: 350, y: 1100 }, connections: [], requirements: [140], icon: "fa-eye" }
+];
+
+const soulShopItems = [
+    { id: 201, name: "Сердце мира", description: "Увеличивает ВЕСЬ пассивный доход на 25%.", type: "upgrade", property: "passiveIncomeMultiplier", baseValue: 0.25, price: 5, currency: "souls" },
+    { id: 202, name: "Эссенция крита", description: "Каждый крит. удар имеет 1% шанс стать 'мега-критом' с множителем x100.", type: "upgrade", property: "megaCritChance", baseValue: 0.01, price: 10, currency: "souls" },
+    { id: 203, name: "Осколок вечности", description: "Снижает множитель цены для ВСЕХ улучшений на 0.05 (не может быть ниже 1.1).", type: "upgrade", property: "globalPriceMultiplierReduction", baseValue: 0.05, price: 15, currency: "souls" },
+    { id: 204, name: "Печать душ", description: "Каждый клик дает бонус, равный 0.001% от кол-ва Кристаллов.", type: "upgrade", property: "soulClickBonus", baseValue: 0.00001, price: 8, currency: "souls" },
+    { id: 205, name: "Последний предел", description: "Увеличивает силу клика на 1% от общего количества ваших кликов.", type: "upgrade", property: "totalClicksPowerBonus", baseValue: 0.01, price: 20, currency: "souls" }
+];
+
+const avatars = [
+    "https://robohash.org/player1.png?set=set1&size=70x70&bgset=bg1", "https://robohash.org/player2.png?set=set4&size=70x70&bgset=bg2",
+    "https://robohash.org/player3.png?set=set2&size=70x70&bgset=bg1", "https://robohash.org/player4.png?set=set3&size=70x70&bgset=bg1",
+    "https://robohash.org/player5.png?set=set1&size=70x70&bgset=bg2", "https://robohash.org/player6.png?set=set4&size=70x70&bgset=bg1",
+    "https://robohash.org/player7.png?set=set2&size=70x70&bgset=bg2", "https://robohash.org/player8.png?set=set3&size=70x70&bgset=bg1",
+    "https://api.iconify.design/emojione/crown.svg?color=%23ffd700&width=70&height=70", // VIP Platinum Avatar
+    "https://api.iconify.design/game-icons/old-king.svg?color=%23e0e0e0&width=70&height=70" // Level 100 "OLD" Avatar
+];
+
+const dailyQuestsPool = [
+    { id: 1, type: 'clicks', name: "Кликер", description: 'Сделать 50,000 кликов', target: 50000, reward: { bonuses: 25000 } },
+    { id: 2, type: 'virt_earned', name: "Богач", description: 'Заработать 1,000 VIRT', target: 1000, reward: { bonuses: 50000 } },
+    { id: 3, type: 'crits', name: "Критикан", description: 'Сделать 500 критических ударов', target: 500, reward: { virt: 200 } },
+    { id: 4, type: 'minigame_played', name: "Игрок", description: 'Сыграть в любую мини-игру 10 раз', target: 10, reward: { bonuses: 15000 } },
+    { id: 5, type: 'items_purchased', name: "Шопоголик", description: 'Купить 5 любых предметов в магазине', target: 5, reward: { virt: 150 } },
+    { id: 6, type: 'levels_gained', name: "Быстрый рост", description: 'Получить 2 уровня', target: 2, reward: { bonuses: 40000 } },
+    { id: 7, type: 'use_consumable', name: "Алхимик", description: 'Использовать 2 любых расходуемых предмета', target: 2, reward: { virt: 120 } },
+    { id: 8, type: 'exchange', name: "Трейдер", description: 'Обменять бонусы на VIRT 3 раза', target: 3, reward: { bonuses: 10000 } },
+    { id: 9, type: 'passive_income_earned', name: "Пассивный доход", description: 'Заработать 100,000 бонусов пассивно', target: 100000, reward: { virt: 100 } },
+    { id: 10, type: 'open_skill_tree', name: "Ученик", description: 'Открыть древо навыков 3 раза', target: 3, reward: { bonuses: 5000 } },
+    { id: 11, type: 'buy_upgrade', name: "Улучшатель", description: 'Купить 2 любых улучшения (апгрейда)', target: 2, reward: { virt: 150 } },
+    { id: 12, type: 'visit_black_market', name: "Тайный покупатель", description: 'Посетить Черный рынок', target: 1, reward: { bonuses: 10000 } },
+    { id: 13, type: 'earn_from_crits', name: "Мастер критов", description: 'Заработать 500,000 бонусов с крит. ударов', target: 500000, reward: { virt: 250 } },
+    { id: 14, type: 'use_active_skill', name: "Маг", description: 'Использовать любой активный навык', target: 1, reward: { bonuses: 25000 } },
+    { id: 15, type: 'find_virt_drop', name: "Счастливая находка", description: 'Найти VIRT коины после клика 5 раз', target: 5, reward: { virt: 50 } },
+    { id: 16, type: 'spend_bonuses', name: "Транжира", description: 'Потратить 1,000,000 бонусов', target: 1000000, reward: { virt: 200 } },
+    { id: 17, type: 'spend_virt', name: "VIP-клиент", description: 'Потратить 5,000 VIRT', target: 5000, reward: { bonuses: 250000 } },
+    { id: 18, type: 'claim_calendar_reward', name: "Пунктуальность", description: 'Забрать ежедневную награду в календаре', target: 1, reward: { bonuses: 25000, virt: 50 } }
+];
+
+const weeklyQuestsPool = [
+    { id: 101, type: 'clicks', name: "Марафонец", description: 'Сделать 3,000,000 кликов', target: 3000000, reward: { virt: 15000, item: 118 } }, // Древний фолиант
+    { id: 102, type: 'virt_earned', name: "VIRT-магнат", description: 'Заработать 50,000 VIRT', target: 50000, reward: { bonuses: 1500000, skillPoints: 3 } },
+    { id: 103, type: 'levels_gained', name: "Легенда роста", description: 'Получить 15 уровней', target: 15, reward: { item: 136 } }, // Сфера опыта
+    { id: 104, type: 'skills_learned', name: "Архимаг", description: 'Изучить 7 новых навыков', target: 7, reward: { skillPoints: 7 } },
+    { id: 105, type: 'exchange', name: "Биржевой брокер", description: 'Обменять бонусы на VIRT 20 раз', target: 20, reward: { virt: 5000 } },
+    { id: 106, type: 'spend_virt', name: "Коллекционер", description: 'Потратить 100,000 VIRT', target: 100000, reward: { bonuses: 1000000 } },
+    { id: 107, type: 'complete_daily_quests', name: "Трудоголик", description: 'Выполнить 25 ежедневных квестов', target: 25, reward: { skillPoints: 5, virt: 5000 } },
+    { id: 108, type: 'buy_vip_item', name: "Элита", description: 'Купить 5 предметов в VIP магазине', target: 5, reward: { item: 109 } }, // Пропуск квестов
+    { id: 109, type: 'use_consumables', name: "Потребитель", description: 'Использовать 15 расходуемых предметов', target: 15, reward: { virt: 7500 } },
+    { id: 110, type: 'earn_from_autoclicker', name: "Автоматизация", description: 'Заработать 25,000,000 бонусов от автокликеров', target: 25000000, reward: { bonuses: 2500000, virt: 2500 } },
+    { id: 111, type: 'buy_from_black_market', name: "Контрабандист", description: 'Купить 3 предмета на Черном рынке', target: 3, reward: { skillPoints: 3 } },
+    { id: 112, type: 'crystallize_soul', name: "Ювелир", description: 'Создать 3 Кристалла Души', target: 3, reward: { virt: 15000 } },
+    { id: 113, type: 'achievements_completed', name: "Достигатор", description: 'Получить 10 новых достижений', target: 10, reward: { bonuses: 1000000 } },
+    { id: 114, type: 'learn_ultimate_skill', name: "Мудрец", description: 'Изучить навык стоимостью 40+ очков', target: 1, reward: { item: 210 } }, // Tome of Knowledge
+    { id: 115, type: 'win_bonus_game_many', name: "Госпожа Удача", description: 'Победить в бонусной игре 20 раз', target: 20, reward: { virt: 10000 } },
+    { id: 116, name: "Идеальная неделя", description: "Забрать 7 наград в календаре за неделю", target: 7, reward: { skillPoints: 5 } },
+    { id: 117, name: "Критическая масса", description: "Нанести 5,000 критических ударов", target: 5000, reward: { virt: 8000 } },
+    { id: 118, name: "Недельный доход", description: "Заработать 100,000,000 бонусов (любым способом)", target: 100000000, reward: { item: 43 } } // Эссенция опыта
+];
+
+const blackshopitems = {
+    // 50+ Regular Items (Common, Rare, Very Rare)
+    common: [
+        // Consumables (15)
+        { id: 800, name: "Малый эликсир бонусов", description: "Увеличивает получаемые бонусы на 5% на 3 минуты.", type: "consumable", effect: "bonus_multiplier", duration: 180, value: 0.05, price: 5000, currency: 'Бонусы' },
+        { id: 801, name: "Слабый магнит VIRT", description: "Увеличивает шанс выпадения VIRT на 0.1% на 5 минут.", type: "consumable", effect: "virt_chance_boost", duration: 300, value: 0.001, price: 1000, currency: 'VIRT' },
+        { id: 802, name: "Заточка для клика", description: "Увеличивает силу клика на +10 на 5 минут.", type: "consumable", effect: "click_power_boost", duration: 300, value: 10, price: 7500, currency: 'Бонусы' },
+        { id: 803, name: "Схема автокликера", description: "Увеличивает доход от автокликеров на +10/сек на 5 минут.", type: "consumable", effect: "autoclicker_boost", duration: 300, value: 10, price: 9000, currency: 'Бонусы' },
+        { id: 804, name: "Пыльный свиток", description: "Мгновенно дает 1,000 опыта (ручных кликов).", type: "consumable", effect: "add_xp", value: 1000, price: 2500, currency: 'Бонусы' },
+        { id: 805, name: "Дешевый амулет", description: "Увеличивает шанс крит. удара на 1% на 3 минуты.", type: "consumable", effect: "crit_chance_boost", duration: 180, value: 0.01, price: 1500, currency: 'VIRT' },
+        { id: 806, name: "Тренировочный манекен", description: "Увеличивает множитель крит. удара на +10% на 3 минуты.", type: "consumable", effect: "crit_multiplier_boost", duration: 180, value: 0.1, price: 1500, currency: 'VIRT' },
+        { id: 807, name: "Билет на мини-игру", description: "Дает один бесплатный запуск любой мини-игры.", type: "consumable", effect: "free_minigame_ticket", price: 5000, currency: 'Бонусы' },
+        { id: 808, name: "Капля удачи", description: "Ваш следующий клик гарантированно будет критическим.", type: "consumable", effect: "guaranteed_crit", price: 2000, currency: 'VIRT' },
+        { id: 809, name: "Эссенция скорости", description: "Уменьшает время изучения текущего навыка на 5 минут.", type: "consumable", effect: "reduce_skill_time", value: 300, price: 3000, currency: 'VIRT' },
+        { id: 816, name: "Фейерверк", description: "Запускает красивый фейерверк над кнопкой клика на 10 кликов.", type: "consumable", cosmeticId: "click-firework", duration: 10, price: 1000, currency: 'Бонусы' },
+        { id: 817, name: "Энергетик", description: "Уменьшает перезарядку всех активных навыков на 10% на 10 минут.", type: "consumable", effect: "cooldown_reduction", duration: 600, value: 0.1, price: 2000, currency: 'VIRT' },
+        { id: 818, name: "Загадочная коробка", description: "Содержит случайный малый ресурс (бонусы или VIRT).", type: "consumable", effect: "random_small_resource", price: 10000, currency: 'Бонусы' },
+        { id: 819, name: "Карманные часы", description: "Продлевает действие всех ваших активных временных эффектов на 1 минуту.", type: "consumable", effect: "extend_buffs", value: 60, price: 2500, currency: 'VIRT' },
+        { id: 825, name: "Мини-бомба бонусов", description: "Мгновенно дает от 5,000 до 15,000 бонусов.", type: "consumable", effect: "bonus_bomb_small", price: 8000, currency: 'Бонусы' },
+        // Permanent (10)
+        { id: 810, name: "Перекус кликера", description: "Навсегда увеличивает силу клика на +2.", type: "permanent", property: "clickPower", value: 2, price: 10000, currency: 'Бонусы', trackable: true },
+        { id: 811, name: "Простая шестеренка", description: "Навсегда увеличивает доход автокликеров на +2/сек.", type: "permanent", property: "autoClicker", value: 2, price: 12000, currency: 'Бонусы', trackable: true },
+        { id: 812, name: "Малая призма", description: "Навсегда увеличивает шанс крит. удара на +0.01%.", type: "permanent", property: "critChance", value: 0.0001, price: 2000, currency: 'VIRT', trackable: true },
+        { id: 813, name: "Осколок зеркала", description: "Навсегда увеличивает множитель крит. удара на +0.1x.", type: "permanent", property: "critMultiplier", value: 0.1, price: 2500, currency: 'VIRT', trackable: true },
+        { id: 814, name: "Медная монетка", description: "Навсегда увеличивает шанс VIRT на +0.005%.", type: "permanent", property: "virtChance", value: 0.00005, price: 3000, currency: 'VIRT', trackable: true },
+        { id: 823, name: "Чертеж 'Эффективность'", description: "Навсегда увеличивает доход автокликеров на 5%.", type: "permanent", property: "autoclicker_multiplier", value: 0.05, price: 50000, currency: 'Бонусы', trackable: true },
+        { id: 828, name: "Запасной инструмент", description: "Навсегда увеличивает силу клика на +5.", type: "permanent", property: "clickPower", value: 5, price: 25000, currency: 'Бонусы', trackable: true },
+        { id: 829, name: "Смазка для механизма", description: "Навсегда увеличивает доход автокликеров на +5/сек.", type: "permanent", property: "autoClicker", value: 5, price: 30000, currency: 'Бонусы', trackable: true },
+        { id: 833, name: "Полироль для гемов", description: "Навсегда увеличивает шанс VIRT на +0.01%.", type: "permanent", property: "virtChance", value: 0.0001, price: 5000, currency: 'VIRT', trackable: true },
+        { id: 834, name: "Линза снайпера", description: "Навсегда увеличивает множитель крит. удара на +0.2x.", type: "permanent", property: "critMultiplier", value: 0.2, price: 6000, currency: 'VIRT', trackable: true },
+    ],
+    rare: [
+        // Consumables (10)
+        { id: 900, name: "Эликсир 'Золотой час'", description: "Увеличивает ВСЕ доходы (клики, автокликеры) на 15% на 10 минут.", type: "consumable", effect: "global_income_boost", duration: 600, value: 0.15, price: 25000, currency: 'VIRT' },
+        { id: 901, name: "Сфера озарения", description: "Мгновенно дает 1 очко навыков.", type: "consumable", effect: "add_skill_point", value: 1, price: 100000, currency: 'Бонусы' },
+        { id: 902, name: "Ключ от забытого сундука", description: "Открывает сундук со случайным редким предметом из этого же пула.", type: "consumable", effect: "open_rare_chest", price: 50000, currency: 'Бонусы' },
+        { id: 820, name: "Бальзам стойкости", description: "Увеличивает эффективность оффлайн-прогресса на 10% на 8 часов.", type: "consumable", effect: "offline_boost", duration: 28800, value: 0.1, price: 15000, currency: 'Бонусы' },
+        { id: 821, name: "Фокусирующий кристалл", description: "На 5 минут сила крит. удара увеличивается на 25%.", type: "consumable", effect: "crit_multiplier_boost", duration: 300, value: 0.25, price: 3000, currency: 'VIRT' },
+        { id: 822, name: "Катализатор VIRT", description: "Следующие 5 выпадений VIRT будут удвоены.", type: "consumable", effect: "double_virt_drops", charges: 5, price: 5000, currency: 'VIRT' },
+        { id: 826, name: "Счастливая монетка", description: "На 10 минут увеличивает шанс всех событий на 1%.", type: "consumable", effect: "global_luck_boost", duration: 600, value: 0.01, price: 3500, currency: 'VIRT' },
+        { id: 831, name: "Тактический анализ", description: "Следующий крит. удар нанесет на 100% больше урона.", type: "consumable", effect: "boost_next_crit", value: 1.0, price: 4000, currency: 'VIRT' },
+        { id: 832, name: "Свиток знаний", description: "Уменьшает время изучения текущего навыка на 10 минут.", type: "consumable", effect: "reduce_skill_time", value: 600, price: 5000, currency: 'VIRT' },
+        { id: 830, name: "Краткосрочная инвестиция", description: "Мгновенно дает 100 VIRT.", type: "consumable", effect: "add_virt", value: 100, price: 150000, currency: 'Бонусы' },
+        // Permanent (5)
+        { id: 903, name: "Проклятый талисман", description: "Навсегда: +50% к множителю крит. удара, но -10% от дохода автокликеров.", type: "permanent_tradeoff", effects: [{ property: "critMultiplier", value: 0.5 }, { property: "autoclicker_multiplier", value: -0.1 }], price: 30000, currency: 'VIRT', trackable: true },
+        { id: 827, name: "Копия ключа", description: "Дает 10% шанс не потратить Ключ от сокровищницы.", type: "permanent", property: "vault_key_save_chance", value: 0.1, price: 10000, currency: 'VIRT', trackable: true },
+        { id: 835, name: "Талисман охотника", description: "Навсегда увеличивает шанс крит. удара на +0.02%.", type: "permanent", property: "critChance", value: 0.0002, price: 5500, currency: 'VIRT', trackable: true },
+        { id: 3001, name: "Осколок опыта", description: "Навсегда увеличивает получаемый опыт на 1%.", type: "permanent", property: "xpMultiplier", value: 0.01, price: 50000, currency: 'VIRT', trackable: true },
+        { id: 3003, name: "Фолиант забытых техник", description: "Навсегда уменьшает время изучения всех навыков на 1%.", type: "permanent", property: "studyTimeMultiplier", value: 0.01, price: 60000, currency: 'VIRT', trackable: true },
+    ],
+    very_rare: [
+        // Consumables (5)
+        { id: 950, name: "Длань бога", description: "Следующие 100 ваших ручных кликов гарантированно будут критическими.", type: "consumable", effect: "guaranteed_crit_charges", charges: 100, price: 100000, currency: 'VIRT' },
+        { id: 952, name: "Книга забвения", description: "Позволяет сбросить одну ветку навыков, вернув все потраченные очки.", type: "consumable", effect: "reset_skill_branch", price: 250000, currency: 'Бонусы' },
+        { id: 957, name: "Пропуск недели", description: "Мгновенно завершает все активные еженедельные квесты и дает награды.", type: "consumable", effect: "complete_weekly_quests", price: 75000, currency: 'VIRT' },
+        { id: 958, name: "Зеркало Каландры", description: "Создает точную копию любого не-уникального расходуемого предмета в вашем инвентаре.", type: "consumable", effect: "duplicate_consumable", price: 125000, currency: 'VIRT' },
+        { id: 3002, name: "Эссенция кристаллизации", description: "Ускоряет текущий процесс кристаллизации душ на 1 час.", type: "consumable", effect: "speed_up_crystallization", value: 3600, price: 30000, currency: 'VIRT' },
+        // Permanent (5)
+        { id: 951, name: "Философский камень (осколок)", description: "Навсегда пассивно генерирует 10 VIRT в час.", type: "permanent", property: "passiveVirtPerHour", value: 10, price: 500000, currency: 'VIRT', trackable: true },
+        { id: 959, name: "Аура 'Благословение небес'", description: "Навсегда увеличивает ВСЕ получаемые доходы на 5%.", type: "permanent", property: "global_income_multiplier", value: 0.05, price: 750000, currency: 'Бонусы', trackable: true },
+        { id: 3005, name: "Сердце вулкана", description: "Навсегда увеличивает множитель критического урона на 25%.", type: "permanent", property: "critMultiplier", value: 0.25, price: 200000, currency: 'VIRT', trackable: true },
+        { id: 3006, name: "Эхо пустоты", description: "Навсегда увеличивает эффективность всех активных навыков на 5%.", type: "permanent", property: "activeSkillMultiplier", value: 0.05, price: 250000, currency: 'VIRT', trackable: true },
+        { id: 3008, name: "Глаз наблюдателя", description: "Дает возможность просматривать инвентари других игроков в таблице лидеров.", type: "permanent", property: "canViewInventories", value: true, price: 100000, currency: 'VIRT', trackable: true },
+    ],
+    // 15 Limited Consumables
+    limited_consumables: [
+        { id: 4001, name: "Экстракт звездной пыли", description: "Мгновенно дает 150,000 опыта.", type: "consumable", effect: "add_xp", value: 150000, price: 25000, currency: 'VIRT', stock: 50, tag: 'Limited' },
+        { id: 4002, name: "Эликсир 'Фортуна'", description: "На 5 минут удваивает шанс получения редких предметов.", type: "consumable", effect: "rare_item_boost", duration: 300, value: 2, price: 50000, currency: 'VIRT', stock: 30, tag: 'Limited' },
+        { id: 4003, name: "Свиток 'Перерождение'", description: "Мгновенно сбрасывает все активные перезарядки.", type: "consumable", effect: "reset_all_cooldowns", price: 75000, currency: 'VIRT', stock: 20, tag: 'Limited' },
+        { id: 4004, name: "Кристалл 'Мудрость'", description: "Мгновенно завершает текущее исследование навыка.", type: "consumable", effect: "complete_skill_study", price: 100000, currency: 'VIRT', stock: 10, tag: 'Limited' },
+        { id: 4005, name: "Зелье 'Невидимость'", description: "Делает вас невидимым для других игроков на 10 минут.", type: "consumable", effect: "invisibility", duration: 600, price: 30000, currency: 'VIRT', stock: 40, tag: 'Limited' },
+        { id: 4006, name: "Амулет 'Защита'", description: "Поглощает следующий входящий урон.", type: "consumable", effect: "damage_absorption", price: 40000, currency: 'VIRT', stock: 50, tag: 'Limited' },
+        { id: 4007, name: "Эликсир 'Скорость'", description: "Увеличивает скорость передвижения на 50% на 5 минут.", type: "consumable", effect: "speed_boost", duration: 300, value: 1.5, price: 20000, currency: 'VIRT', stock: 60, tag: 'Limited' },
+        { id: 4008, name: "Свиток 'Телепорт'", description: "Мгновенно телепортирует вас в случайную локацию.", type: "consumable", effect: "teleport", price: 15000, currency: 'VIRT', stock: 70, tag: 'Limited' },
+        { id: 4009, name: "Кристалл 'Сила'", description: "Увеличивает вашу силу на 10% на 10 минут.", type: "consumable", effect: "strength_boost", duration: 600, value: 1.1, price: 60000, currency: 'VIRT', stock: 25, tag: 'Limited' },
+        { id: 4010, name: "Зелье 'Удача'", description: "Увеличивает вашу удачу на 10% на 10 минут.", type: "consumable", effect: "luck_boost", duration: 600, value: 1.1, price: 55000, currency: 'VIRT', stock: 35, tag: 'Limited' },
+        { id: 4011, name: "Рог изобилия", description: "На 5 минут удваивает ВСЕ получаемые ресурсы (бонусы, VIRT).", type: "consumable", effect: "double_all_income", duration: 300, price: 80000, currency: 'VIRT', stock: 5, tag: 'Limited' },
+        { id: 4012, name: "Прототип 'Сингулярность'", description: "На 1 минуту сила клика равна вашему доходу/сек.", type: "consumable", effect: "click_equals_dps", duration: 60, price: 50000, currency: 'VIRT', stock: 3, tag: 'Limited' },
+        { id: 4013, name: "Черная метка", description: "Следующая покупка в любом магазине будет на 50% дешевле.", type: "consumable", effect: "next_purchase_discount", value: 0.5, price: 20000, currency: 'VIRT', stock: 15, tag: 'Limited' },
+        { id: 4014, name: "Потерянный гримуар", description: "Мгновенно дает 3 очка навыков.", type: "consumable", effect: "add_skill_point", value: 3, price: 250000, currency: 'Бонусы', stock: 2, tag: 'Limited' },
+        { id: 4015, name: "Камень перековки", description: "Позволяет один раз изменить бонусы на предмете.", type: "consumable", effect: "reforge_item", price: 15000, currency: 'VIRT', stock: 20, tag: 'Limited' },
+    ],
+    // 20 Limited Cosmetics & Trackable Items
+    limited_cosmetics: [
+        { id: 5001, name: "Титул 'Полуночный'", description: "Эксклюзивный титул для вашего профиля.", type: "cosmetic", cosmeticId: "titleMidnight", cosmeticType: 'title', price: 100000, currency: 'VIRT', stock: 10, tag: 'Limited', trackable: true },
+        { id: 5002, name: "Рамка 'Инферно'", description: "Огненная анимированная рамка для аватара.", type: "cosmetic", cosmeticId: "frame-inferno", cosmeticType: 'frame', price: 150000, currency: 'VIRT', stock: 5, tag: 'Limited', trackable: true },
+        { id: 5003, name: "Кольцо власти", description: "Навсегда увеличивает силу клика и пассивный доход на 15%.", type: "permanent", price: 1000000, currency: 'VIRT', stock: 1, tag: 'Limited', trackable: true },
+        { id: 5004, name: "Аксессуар 'Демонические крылья'", description: "Крылья демона для вашего аватара.", type: "cosmetic", cosmeticId: "accessory-demon-wings", cosmeticType: 'avatarAccessory', price: 250000, currency: 'VIRT', stock: 3, tag: 'Limited', trackable: true },
+        { id: 5005, name: "Фон 'Пустота'", description: "Анимированный фон бездны.", type: "cosmetic", cosmeticId: "voidBackground", cosmeticType: 'background', price: 120000, currency: 'VIRT', stock: 8, tag: 'Limited', trackable: true },
+        { id: 5006, name: "Эффект 'Шлейф пустоты'", description: "За курсором остается фиолетовый шлейф.", type: "cosmetic", cosmeticId: "voidTrail", price: 80000, currency: 'VIRT', stock: 12, tag: 'Limited', trackable: true },
+        { id: 5007, name: "Титул 'Избранный'", description: "Показывает ваш особый статус.", type: "cosmetic", cosmeticId: "titleChosen", cosmeticType: 'title', price: 110000, currency: 'VIRT', stock: 10, tag: 'Limited', trackable: true },
+        { id: 5008, name: "Слеза Феникса", description: "Расходуемый. Если эффект 'Щелчка Таноса' обнулит ваши бонусы, этот предмет спасет их.", type: "consumable", effect: "phoenix_tear", price: 500000, currency: 'VIRT', stock: 2, tag: 'Limited' },
+        { id: 5009, name: "Рамка 'Кристальная'", description: "Переливающаяся рамка для аватара.", type: "cosmetic", cosmeticId: "frame-crystal", cosmeticType: 'frame', price: 160000, currency: 'VIRT', stock: 5, tag: 'Limited', trackable: true },
+        { id: 5010, name: "Корона Мудрости", description: "Навсегда удваивает очки навыков, получаемые от 'Контракта с тенью'.", type: "permanent", price: 750000, currency: 'VIRT', stock: 1, tag: 'Limited', trackable: true },
+        { id: 5011, name: "Аксессуар 'Солнечная корона'", description: "Сияющая корона для аватара.", type: "cosmetic", cosmeticId: "accessory-sun-crown", cosmeticType: 'avatarAccessory', price: 220000, currency: 'VIRT', stock: 4, tag: 'Limited', trackable: true },
+        { id: 5012, name: "Фон 'Царство света'", description: "Светлый и умиротворяющий фон.", type: "cosmetic", cosmeticId: "heavenBackground", cosmeticType: 'background', price: 130000, currency: 'VIRT', stock: 8, tag: 'Limited', trackable: true },
+        { id: 5013, name: "Эффект 'Святой свет'", description: "За курсором остается золотой шлейф.", type: "cosmetic", cosmeticId: "holyTrail", price: 85000, currency: 'VIRT', stock: 12, tag: 'Limited', trackable: true },
+        { id: 5014, name: "Титул 'Хранитель'", description: "Почетный титул для защитников.", type: "cosmetic", cosmeticId: "titleGuardian", cosmeticType: 'title', price: 120000, currency: 'VIRT', stock: 10, tag: 'Limited', trackable: true },
+        { id: 5015, name: "Драконье сердце", description: "Навсегда удваивает урон от всех критических ударов.", type: "permanent", price: 1200000, currency: 'VIRT', stock: 1, tag: 'Limited', trackable: true },
+        { id: 5016, name: "Рамка 'Драконья'", description: "Рамка в виде чешуи дракона.", type: "cosmetic", cosmeticId: "frame-dragon", cosmeticType: 'frame', price: 180000, currency: 'VIRT', stock: 5, tag: 'Limited', trackable: true },
+        { id: 5017, name: "Аксессуар 'Рога дракона'", description: "Могучие рога для вашего аватара.", type: "cosmetic", cosmeticId: "accessory-dragon-horns", cosmeticType: 'avatarAccessory', price: 200000, currency: 'VIRT', stock: 4, tag: 'Limited', trackable: true },
+        { id: 5018, name: "Фон 'Логово дракона'", description: "Фон с сокровищами и пламенем.", type: "cosmetic", cosmeticId: "dragonLairBackground", cosmeticType: 'background', price: 140000, currency: 'VIRT', stock: 8, tag: 'Limited', trackable: true },
+        { id: 5019, name: "Эффект 'Дыхание дракона'", description: "За курсором остается огненный след.", type: "cosmetic", cosmeticId: "dragonBreathTrail", price: 90000, currency: 'VIRT', stock: 12, tag: 'Limited', trackable: true },
+        { id: 5020, name: "Титул 'Драконорожденный'", description: "Легендарный титул.", type: "cosmetic", cosmeticId: "titleDragonborn", cosmeticType: 'title', price: 130000, currency: 'VIRT', stock: 10, tag: 'Limited', trackable: true },
+    ],
+    // Legacy limited pool, can be removed or merged later
+    limited: []
+};
+
+export { itemIconMap, shopItems, vipShopItems, eliteTags, achievements, cosmeticItems, skillTree, soulShopItems, avatars, dailyQuestsPool, weeklyQuestsPool, blackshopitems };

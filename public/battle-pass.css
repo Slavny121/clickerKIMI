@@ -1,0 +1,315 @@
+/* Battle Pass styles */
+
+/* Battle Pass Modal Enhancements */
+#battlePassModal .gloomy-modal {
+    background: linear-gradient(180deg, rgba(13, 11, 20, 0.98), rgba(23, 20, 35, 0.98));
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.7), 0 0 60px rgba(255, 215, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+}
+
+/* Battle Pass Header */
+#battlePassModal .gloomy-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FFD700, #FFA500, #FF6B35, #FFD700);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    letter-spacing: 3px;
+    animation: bpTitleGlow 3s ease-in-out infinite alternate, bpTitleShine 4s linear infinite;
+}
+
+@keyframes bpTitleGlow {
+    from { filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.6)); }
+    to { filter: drop-shadow(0 0 30px rgba(255, 215, 0, 0.9)) drop-shadow(0 0 50px rgba(255, 165, 0, 0.5)); }
+}
+
+@keyframes bpTitleShine {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Progress Container */
+.battle-pass-progress-container {
+    background: linear-gradient(135deg, rgba(30, 25, 45, 0.9), rgba(20, 15, 35, 0.9));
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+}
+
+/* Progress Bar */
+.battle-pass-progress-bar {
+    height: 20px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(20, 20, 30, 0.8));
+    border-radius: 10px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 215, 0, 0.1);
+    overflow: hidden;
+    position: relative;
+}
+
+.battle-pass-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FFD700, #FFA500, #FF6B35, #FFD700);
+    background-size: 200% 100%;
+    border-radius: 8px;
+    animation: bpProgressShine 2s linear infinite;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    position: relative;
+}
+
+.battle-pass-progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: progressGlow 2s ease-in-out infinite;
+}
+
+@keyframes bpProgressShine {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+@keyframes progressGlow {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+/* Level Display */
+#bpLevel {
+    font-size: 1.3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Battle Pass Level Track */
+.battle-pass-levels-track {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 25px 15px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+
+.battle-pass-levels-track::-webkit-scrollbar {
+    height: 8px;
+}
+
+.battle-pass-levels-track::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+}
+
+.battle-pass-levels-track::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #FFD700, #FFA500);
+    border-radius: 4px;
+}
+
+.battle-pass-level-column {
+    flex-shrink: 0;
+    width: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    scroll-snap-align: start;
+    padding: 15px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(35, 30, 50, 0.6), rgba(25, 20, 40, 0.6));
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.battle-pass-level-column.unlocked {
+    background: linear-gradient(180deg, rgba(255, 215, 0, 0.15), rgba(255, 165, 0, 0.1));
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+}
+
+.level-marker {
+    font-size: 1.2rem;
+    font-weight: 800;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(60, 55, 80, 0.9), rgba(45, 40, 65, 0.9));
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.battle-pass-level-column.unlocked .level-marker {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #1a1a2e;
+    border: 2px solid rgba(255, 215, 0, 0.6);
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.5);
+    animation: levelPulse 2s ease-in-out infinite;
+}
+
+@keyframes levelPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 4px 20px rgba(255, 215, 0, 0.5); }
+    50% { transform: scale(1.08); box-shadow: 0 6px 30px rgba(255, 215, 0, 0.7); }
+}
+
+/* Battle Pass Tier Cards */
+.battle-pass-tier {
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    padding: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.battle-pass-tier.free {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(79, 70, 229, 0.15));
+    border: 1px solid rgba(99, 102, 241, 0.4);
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
+}
+
+.battle-pass-tier.premium {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.25), rgba(255, 165, 0, 0.15));
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+}
+
+.battle-pass-tier.premium::before {
+    content: 'VIP';
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #1a1a2e;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+}
+
+.battle-pass-tier:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.tier-reward-icon {
+    font-size: 1.8rem;
+    color: #FFD700;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+    margin-bottom: 5px;
+}
+
+.battle-pass-tier.free .tier-reward-icon {
+    color: #818cf8;
+    text-shadow: 0 0 15px rgba(99, 102, 241, 0.6);
+}
+
+/* Claim Button */
+.claim-bp-reward-btn {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #1a1a2e;
+    font-weight: 800;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+.claim-bp-reward-btn:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 25px rgba(255, 215, 0, 0.5);
+}
+
+.claim-bp-reward-btn:disabled {
+    background: linear-gradient(135deg, rgba(80, 80, 80, 0.5), rgba(60, 60, 60, 0.3));
+    color: rgba(255, 255, 255, 0.4);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* VIP Button */
+#buyVipPassBtn {
+    background: linear-gradient(135deg, #FFD700, #FFA500, #FF6B35);
+    color: #1a1a2e;
+    font-weight: 800;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4);
+    animation: vipButtonPulse 2s ease-in-out infinite;
+}
+
+#buyVipPassBtn:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 30px rgba(255, 215, 0, 0.6);
+}
+
+@keyframes vipButtonPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(255, 215, 0, 0.4); }
+    50% { box-shadow: 0 6px 30px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 165, 0, 0.3); }
+}
+
+/* Battle Pass Tabs */
+#battlePassTabContainer {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 5px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 215, 0, 0.1);
+}
+
+#battlePassTabContainer .tab {
+    flex: 1;
+    padding: 12px 20px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.6);
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#battlePassTabContainer .tab:hover {
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 215, 0, 0.1);
+}
+
+#battlePassTabContainer .tab.active {
+    color: #1a1a2e;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}

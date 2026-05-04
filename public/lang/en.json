@@ -1,0 +1,13 @@
+{
+    "menu_login": "Login",
+    "menu_register": "Register",
+    "menu_guest": "Play as Guest",
+    "menu_logout": "Logout",
+    "start_game": "START GAME",
+    "settings": "Settings",
+    "patch_notes": "Patch Notes",
+    "leaderboard": "Leaderboard",
+    "profile": "Profile",
+    "about": "About",
+    "exit": "Exit"
+}
